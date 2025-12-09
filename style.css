@@ -1,0 +1,3590 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --space: 16px;   /* ESPACE UNIQUE PARTOUT */
+
+  /* Couleurs générales – thème chaleureux et pro */
+  --bg: #365b59;  /* vert sombre chaleureux, proche de ton papier */
+  --bg-card: #ffffff;     /* cartes blanches pour la lisibilité */
+  --border-soft: rgba(148, 163, 184, 0.35);
+  --text: #111827;
+  --text-soft: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --danger: #f97373;
+  --font: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  
+   /* Couleurs du menu latéral */
+  --sidebar-bg: #0f172a;
+  --sidebar-fg: #f9fafb;
+}
+
+/* Mode clair : override des variables et de quelques fonds */
+body.theme-light {
+  --bg: #f3f4f6;
+  --bg-card: #ffffff;
+  --border-soft: rgba(148, 163, 184, 0.5);
+  --text: #111827;
+  --text-soft: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.25);
+  --danger: #dc2626;
+}
+
+
+/* Cartes en mode clair */
+body.theme-light .card {
+  background: #ffffff;
+  border-color: rgba(209, 213, 219, 0.9);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* En-têtes de carte */
+body.theme-light .card-header {
+  background: linear-gradient(90deg, #f9fafb, #eef2ff);
+  border-bottom-color: rgba(209, 213, 219, 0.9);
+}
+
+/* Tableaux */
+body.theme-light .table-wrapper {
+  background: #ffffff;
+  border-color: rgba(209, 213, 219, 0.9);
+}
+
+body.theme-light .data-table thead {
+  background: #e5e7eb;
+}
+
+/* Inputs / selects */
+body.theme-light input,
+body.theme-light select,
+body.theme-light textarea {
+  background: #f9fafb;
+  border-color: rgba(209, 213, 219, 0.9);
+  color: var(--text);
+}
+
+/* Sidebar en mode clair */
+body.theme-light .sidebar {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 4px 0 20px rgba(15, 23, 42, 0.15);
+}
+
+body.theme-light .sidebar-menu button:hover {
+  background: rgba(209, 213, 219, 0.6);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+
+  /* Fond uniforme piloté par la variable --bg (qui change avec le thème) */
+  background-color: var(--bg);
+
+  color: var(--text);
+  font-family: var(--font);
+}
+
+
+/* Réglages : fieldset et radios */
+
+.settings-fieldset {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 8px;
+}
+
+.settings-fieldset legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.radio-inline {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Thème sombre manuel */
+
+body.theme-dark {
+  --bg: #020617;
+  --bg-card: #020617;
+  --border-soft: rgba(148, 163, 184, 0.5);
+  --text: #e5e7eb;
+  --text-soft: #9ca3af;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59,130,246,0.35);
+  --danger: #f97373;
+}
+
+
+body.theme-dark .card {
+  background: #020617;
+  border-color: rgba(148,163,184,0.7);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+body.theme-dark .card-header {
+  background: linear-gradient(90deg, #020617, #0f172a);
+  border-bottom-color: rgba(148,163,184,0.7);
+}
+
+body.theme-dark .table-wrapper {
+  background: #020617;
+  border-color: rgba(148,163,184,0.7);
+}
+
+body.theme-dark .data-table thead {
+  background: #0f172a;
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+  background: #020617;
+  border-color: rgba(148,163,184,0.8);
+  color: #e5e7eb;
+}
+
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+  min-height: 100vh;
+  
+  /* Léger voile clair pour détacher l'appli du fond sombre */
+  background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.08));
+  border-radius: 32px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 10px 18px 14px;   /* avant : plus grand */
+
+  /* Barre de titre claire au-dessus du fond sombre */
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.88));
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.20);
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: .9rem;
+  color: #4b5563; /* gris lisible sur fond clair */
+}
+
+.app-header .header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 100%;
+}
+
+.header-text {
+  flex: 1 1 auto;
+  text-align: center;    /* titre + sous-titre centrés */
+}
+
+.btn-readonly {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,0.9);
+  background: #f3f4f6;                            /* clair */
+  color: #111827;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s, transform .1s;
+}
+
+.btn-readonly:hover {
+  background: #e5e7eb;
+  border-color: #3b82f6;
+  color: #111827;
+  transform: translateY(-1px);
+}
+
+.btn-readonly.readonly-on {
+  background: #dbeafe;                             /* bleu très clair quand actif */
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;   /* ✅ espace maître */
+}
+
+/* Grille générale des lignes (2 colonnes) */
+.row-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;   /* ✅ même valeur */
+}
+
+/* Ligne spéciale pour les courbes (Accueil) :
+   - colonne gauche = grande courbe annuelle
+   - colonne droite = carte "Analyse du mois" */
+.row-grid.row-charts {
+  grid-template-columns: 2.3fr 1.2fr;  /* tu peux ajuster 2.5 / 1 si tu veux */
+  align-items: stretch;
+}
+
+/* =========================
+   Page ANALYSE – alignement exact avec Accueil
+   ========================= */
+
+body[data-page="analyse"] .row-grid.row-charts {
+  grid-template-columns: 2.3fr 1.2fr;
+  gap: 16px; /* même espacement partout */
+}
+
+/* Hauteur minimale pour ces 2 cartes */
+.row-grid.row-charts .card {
+  min-height: 230px;
+}
+
+/* Sur écran plus petit, on repasse en 1 colonne */
+@media (max-width: 960px) {
+  .row-grid.row-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#monthChartCanvas,
+#yearChartCanvas {
+  width: 100%;
+  max-height: 240px;
+}
+
+/* Carte "Analyse du mois" (Accueil + page Analyse) */
+.home-analysis-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-analysis-card .card-body {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;       /* centre horizontalement le bloc de texte */
+  justify-content: center;   /* centre verticalement le bloc de texte */
+}
+
+
+.home-analysis-card p {
+  margin-top: 4px;
+  line-height: 1.4;
+  font-size: 0.86rem;
+}
+
+/* Rangée des blocs Calculatrice + Historique */
+.home-tools-row {
+  margin-top: 8px;  /* espace sous la courbe = même ordre que sous les KPI */
+}
+
+/* Rangée spéciale pour Saisie des opérations + Vue d'ensemble du foyer */
+.saisie-vue-row {
+  display: flex;
+  gap: 14px;
+}
+
+/* Les deux cartes prennent chacune environ 50 % */
+.saisie-vue-row > .card {
+  flex: 1 1 0;
+}
+
+/* Sur très petit écran (mobile), on revient vertical */
+@media (max-width: 720px) {
+  .saisie-vue-row {
+    flex-direction: column;
+  }
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(148,163,184,0.7);   /* bord plus net */
+  box-shadow: 0 18px 40px rgba(15,23,42,0.16);  /* ombre un peu plus marquée */
+  overflow: hidden;
+}
+
+
+.card-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: linear-gradient(90deg,#ffffff,#f9fafb);
+  border-bottom: 1px solid rgba(148,163,184,0.25);
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.card-header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-body {
+  padding: 10px 14px 12px;
+}
+
+.card-body.collapsed {
+  display: none;
+}
+
+/* Bouton repliable */
+
+.toggle-card-btn {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: .7rem;
+}
+
+/* Formes */
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.form-row label {
+  min-width: 80px;  /* rapproché */
+  margin-right: 4px;
+  font-size: .8rem;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148,163,184,0.55);
+  background: #ffffff;
+  color: var(--text);
+  font-size: .8rem;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: .8rem;
+  cursor: pointer;
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg,#38bdf8,#0ea5e9);
+  color: #0b1120;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(56,189,248,0.45);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 32px rgba(56,189,248,0.6);
+}
+
+.btn.secondary {
+  background: #f3f4f6;                            /* gris clair */
+  color: #111827;                                 /* texte foncé */
+  border: 1px solid rgba(148,163,184,0.9);
+  box-shadow: 0 1px 2px rgba(15,23,42,0.08);
+}
+
+.btn.secondary:hover {
+  background: #e5e7eb;                            /* un peu plus foncé au survol */
+}
+
+.small-btn {
+  padding: 4px 10px;
+  font-size: .75rem;
+}
+
+.small-text {
+  font-size: .75rem;
+  color: var(--text-soft);
+}
+
+.fixed-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+
+.btn-fixed-active {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+  color: #0b1120;
+  border-color: #16a34a;
+}
+
+/* membres */
+
+.members-block {
+  margin-top: 8px;
+}
+
+.members-block h3 {
+  margin: 0 0 4px;
+  font-size: .85rem;
+}
+
+.members-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px dashed rgba(148,163,184,0.4);
+}
+
+.member-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(15,23,42,0.9);
+  font-size: .8rem;
+}
+
+.member-row:last-child {
+  border-bottom: none;
+}
+
+.member-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Saisie */
+
+.saisie-group {
+  margin-bottom: 10px;
+}
+
+.saisie-group h3 {
+  margin: 0 0 4px;
+  font-size: .85rem;
+}
+
+.saisie-group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.saisie-group h3 .toggle-icon {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Quand le groupe est replié, on masque le contenu sauf le titre */
+.saisie-group.collapsed .form-grid,
+.saisie-group.collapsed .fixed-row,
+.saisie-group.collapsed > button {
+  display: none;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 6px 10px;
+}
+
+@media (max-width: 800px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tables & wrappers – VERSION CLAIRE */
+.table-wrapper {
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,0.35);
+  background: #ffffff;              /* fond blanc, plus de bande noire */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .78rem;
+}
+
+.data-table thead {
+  position: sticky;
+  top: 0;
+  background: #f3f4f6;              /* en-tête gris clair */
+  z-index: 1;
+}
+
+.data-table th,
+.data-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(148,163,184,0.4);  /* trait gris clair */
+}
+
+.data-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #111827;                   /* texte bien foncé */
+}
+
+.data-table tbody tr:nth-child(odd) {
+  background: #f9fafb;              /* alternance blanc / gris très clair */
+}
+
+/* Rates */
+
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .78rem;
+}
+
+.rates-table th,
+.rates-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(15,23,42,0.9);
+}
+
+.rates-table input {
+  width: 100%;
+  padding: 3px 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(148,163,184,0.5);
+  background: #ffffff;   /* fond blanc lisible */
+  color: #111827;        /* texte gris foncé */
+  font-size: .75rem;
+}
+
+/* Summary */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.summary-main {
+  flex: 2;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(59,130,246,0.35);
+  background: linear-gradient(135deg,#eff6ff,#ffffff);
+}
+
+.summary-ratios {
+  flex: 1.1;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(96,165,250,0.35);
+  background: linear-gradient(135deg,#ecfdf5,#ffffff);
+}
+
+.summary-analysis {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(148,163,184,0.45);
+  background: #f9fafb;
+}
+
+/* Legend */
+
+.legend {
+  font-size: .76rem;
+  margin: 4px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 4px;
+}
+
+.legend .income { background: #22c55e; }
+.legend .expense { background: #f97316; }
+.legend .saving { background: #38bdf8; }
+.legend .remainder { background: #eab308; }
+
+/* Filtres */
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* Footer */
+
+.app-footer {
+  margin-top: 0px;          /* on l’éloigne du contenu */
+  padding-bottom: 12px;     /* on le plaque doucement au bas */
+  text-align: center;
+  font-size: 0.7rem;        /* plus discret */
+  color: #9ca3af;           /* gris doux, non intrusif */
+}
+
+
+/* Impression ciblée */
+
+.no-print {
+  display: none !important;
+}
+.print-focus {
+  border: none;
+  box-shadow: none;
+}
+
+
+
+/* ===== Menu latéral (hamburger) ===== */
+
+.hamburger-btn {
+  margin-right: 1rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger-btn:hover {
+  background: #f3f4f6;
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-text {
+  flex: 1 1 auto;
+  text-align: center;    /* titre + sous-titre centrés */
+}
+
+
+.sidebar {
+  position: fixed;
+  z-index: 40;
+  inset: 0 auto 0 0;
+  width: 260px;
+  max-width: 80%;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-fg);
+  box-shadow: 4px 0 20px rgba(15, 23, 42, 0.6);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.75rem 1.5rem;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0 0.25rem;
+}
+
+.sidebar-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.sidebar-close {
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.sidebar-close:hover {
+  color: #ffffff;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin-bottom: 0.35rem;
+}
+
+.sidebar-menu li.sidebar-separator {
+  margin: 0.75rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.sidebar-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.375rem;
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sidebar-menu button:hover {
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 30;
+}
+
+.sidebar-backdrop.hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .header-main {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .header-text h1 {
+    font-size: 1.25rem;
+  }
+
+  .hamburger-btn {
+    order: -1;
+  }
+}
+
+.header-text h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+/* Nom de l'application (petit, en haut) */
+.app-name {
+  display: block;
+  font-size: 0.9rem;              /* un peu plus présent */
+  text-transform: uppercase;
+  letter-spacing: 0.14em;         /* moins espacé = moins froid */
+  font-weight: 700;               /* plus stable */
+  color: #374151;                 /* gris foncé chaleureux */
+  opacity: 0.95;
+}
+
+/* Titre de la page (Accueil, Saisie, Analyse…) */
+#pageTitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.45rem;     /* au lieu de 1.6rem */
+  font-weight: 700;       /* au lieu de 800 */
+  color: #111827;
+}
+
+
+/* Sections secondaires repliables (menu latéral) */
+.card.section-collapsible.section-hidden {
+  display: none;
+}
+
+/* =========================
+   Mise en page spécifique à la page ACCUEIL
+   ========================= */
+
+/* On utilise data-page pour savoir où on est */
+body[data-page="accueil"] .app-main {
+  padding-bottom: 24px;
+}
+
+/* Courbe annuelle : bloc visuel à hauteur des KPIs */
+body[data-page="accueil"] article[data-block="courbe-annee"] .card-body {
+  padding-top: 12px;
+}
+
+body[data-page="accueil"] #yearChartCanvas {
+  max-height: 240px; /* ajuste à 200 ou 240 si tu veux affiner */
+}
+
+/* Sur l'accueil, on garde seulement la courbe + légende :
+   le tableau, les ratios et l'analyse partent sur la page Analyse */
+body[data-page="accueil"] #bloc-courbe-annee h3,
+body[data-page="accueil"] #bloc-courbe-annee .table-wrapper,
+body[data-page="accueil"] #bloc-courbe-annee .year-ratios,
+body[data-page="accueil"] #bloc-courbe-annee .summary-analysis {
+  display: none;
+}
+
+
+/* =========================
+   Mise en page spécifique à la page SAISIE
+   ========================= */
+
+/* Sur la page Saisie, on cache les 4 KPIs pour garder un écran de travail dédié */
+body[data-page="saisie"] .dashboard-kpis {
+  display: none;
+}
+/* =========================
+   Blocs du bas : Calculatrice + Historique (Accueil)
+   ========================= */
+
+/* Rangée des blocs "Calculatrice" et "Historique" sous la courbe */
+.home-tools-row {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* Carte "maquette" : plus d’air autour de l’icône et du texte */
+.home-tool-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 26px;                 /* ← espace haut + gauche plus large */
+  border-radius: 18px;
+  border: 1px solid rgba(148,163,184,0.7);
+  background: linear-gradient(135deg,#f9fafb,#f3f4f6);
+  box-shadow: 0 14px 30px rgba(15,23,42,0.14);
+}
+
+/* Bloc gauche : icône + titre + texte */
+.home-tool-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Ligne icône + titre */
+.home-tool-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #111827;
+  margin-bottom: 2px;                 /* ↓ un peu d’espace avant le texte */
+}
+
+/* Icône */
+.home-tool-icon {
+  font-size: 1rem;
+}
+
+/* Texte descriptif (comme Analyse du mois) */
+.home-tool-text {
+  margin: 0;
+  font-size: 0.80rem;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+/* Boutons à droite */
+.home-tool-card .btn {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+/* On ne montre ces blocs que sur l'accueil */
+body:not([data-page="accueil"]) .home-tools-row {
+  display: none;
+}
+
+/* Ajustement du header des cartes outils (icône + titre) */
+.home-tools-row .card-header {
+  padding: 14px 20px;      /* plus d'air autour du titre */
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;            /* petit espace entre l’icône et le texte */
+}
+
+.home-tools-row .card-header h2 {
+  margin: 0;
+  font-size: 0.9rem;       /* un peu plus petit que le titre d'une carte normale */
+  font-weight: 600;
+}
+
+@media print {
+  /* Cacher la colonne Actions dans la vue d'ensemble à l'impression */
+  article[data-block="vue"] thead th:last-child,
+  article[data-block="vue"] tbody td:last-child {
+    display: none !important;
+  }
+
+  /* Cacher les boutons d'export et la colonne Actions dans l'historique détaillé à l'impression */
+  #exportHistoryMonthBtn,
+  #exportHistoryYearBtn,
+  #printHistoryBtn {
+    display: none !important;
+  }
+  article[data-block="historique"] thead th:last-child,
+  article[data-block="historique"] tbody td:last-child {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .app {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    border-radius: 0;
+    border: 1px solid #000;
+  }
+  .app-header,
+  .app-footer {
+    display: none !important;
+  }
+  .table-wrapper {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+/* Mode lecture (lecture seule) */
+.readonly-mode [data-block="periode"] input,
+.readonly-mode [data-block="periode"] select,
+.readonly-mode [data-block="periode"] button,
+.readonly-mode [data-block="devises"] input,
+.readonly-mode [data-block="devises"] select,
+.readonly-mode [data-block="devises"] button,
+.readonly-mode [data-block="saisie"] input,
+.readonly-mode [data-block="saisie"] select,
+.readonly-mode [data-block="saisie"] textarea,
+.readonly-mode [data-block="saisie"] button {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+/* On garde les boutons secondaires (export, impression) actifs même en lecture seule */
+.readonly-mode [data-block="historique"] .btn.secondary,
+.readonly-mode [data-block="journal"] .btn.secondary,
+.readonly-mode [data-block="courbe-mois"] select,
+.readonly-mode [data-block="courbe-annee"] select {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+
+/* Header actions (mode lecture + tutoriel) */
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+@media (min-width: 768px) {
+  .header-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Tutoriel interactif */
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  font-family: inherit;
+}
+.tour-overlay.hidden {
+  display: none;
+}
+.tour-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+.tour-tooltip {
+  position: fixed;
+  max-width: 360px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  padding: 1rem 1.25rem;
+  z-index: 1000;
+  pointer-events: auto;
+}
+.tour-step-indicator {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 0.25rem;
+}
+.tour-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  color: #000000;
+}
+.tour-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.tour-buttons .btn.primary {
+  background: #007aff;
+  border-color: #007aff;
+  color: #ffffff;
+}
+.tour-buttons .btn.secondary {
+  background: transparent;
+}
+
+/* Surbrillance du bloc ciblé pendant le tutoriel */
+.tour-highlight {
+  position: relative;
+  z-index: 998;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.8), 0 0 0 9999px rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+}
+
+/* Ajuste les cartes pour le surlignage */
+.card.tour-highlight {
+  transform: translateZ(0);
+}
+
+/* Désactive les interactions en fond quand le tutoriel est ouvert */
+body.tour-active {
+  overflow: hidden;
+}
+body.tour-active .app {
+  pointer-events: none;
+}
+body.tour-active #tourOverlay {
+  pointer-events: auto;
+}
+
+
+/* Bloc devises : liste de taux scrollable pour libérer de la place */
+.rates-table-wrapper {
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 0.5rem;
+}
+
+.rates-table-wrapper .rates-table {
+  margin: 0;
+}
+/* Listes scrollables limitées en hauteur */
+
+/* Liste des membres : environ 2 lignes visibles */
+.members-list {
+  max-height: 4.4rem; /* ~2 entrées selon la taille de police */
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Dernières opérations du mois : ~10 lignes avec scroll interne */
+.recent-ops .table-wrapper {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Historique détaillé & Journal des suppressions : environ 4 lignes visibles */
+#bloc-historique .table-wrapper,
+#bloc-journal .table-wrapper {
+  max-height: 170px;
+}
+
+/* Aligner les boutons d'actions côte à côte */
+.data-table td:last-child {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ============================= */
+/* Navigation par pages (menu)   */
+/* ============================= */
+.page-hidden {
+  display: none !important;
+}
+
+/* ====================== */
+/* Tableau de bord (KPI)  */
+/* ====================== */
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;      /* espace entre "Période / Membre" et les 4 KPI */
+  margin-bottom: 0;   /* ✅ même espace que entre courbe et calculatrice */
+}
+
+/* Barre du haut : mois + membre */
+.dashboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Petites pastilles blanches autour des filtres */
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.filter-chip label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.filter-chip input,
+.filter-chip select {
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  min-width: 130px;
+}
+
+.filter-chip input:focus,
+.filter-chip select:focus {
+  outline: none;
+}
+
+/* KPIs plus hauts, comme sur la maquette */
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;   /* ✅ même valeur */
+}
+
+.kpi-card {
+  min-height: 120px;              /* plus haut que avant */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;   /* ✅ même valeur */
+}
+
+.kpi-card {
+  border-radius: 20px;
+  padding: 14px 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15,23,42,0.12);
+  border: 1px solid rgba(148,163,184,0.35);
+
+  /* >>> Accueil type “dashboard” : KPIs bien plus hauts */
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.kpi-amount {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Layout intérieur des KPI */
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow:
+    0 6px 12px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.kpi-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.kpi-period {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #4b5563;
+  opacity: 0.9;
+}
+
+/* Montant bien centré visuellement */
+.kpi-amount {
+  margin: 14px 0 8px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Texte en bas */
+.kpi-subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #4b5563;
+  opacity: 0.9;
+}
+
+/* Couleur des icônes */
+.kpi-icon-expense { color: #2563eb; }
+.kpi-icon-income  { color: #16a34a; }
+.kpi-icon-balance { color: #92400e; }
+.kpi-icon-saving  { color: #c2410c; }
+
+/* Couleurs différentes pour chaque carte */
+/* KPIs – couleurs douces, type bouton "Ouvrir la calculatrice" */
+.kpi-expense {
+  background: linear-gradient(135deg, #e0ecff, #38bdf8);  /* bleu clair → bleu moyen */
+}
+
+.kpi-income {
+  background: linear-gradient(135deg, #dcfce7, #4ade80);  /* vert très clair → vert doux */
+}
+
+.kpi-balance {
+  background: linear-gradient(135deg, #fef9c3, #fde047);  /* jaune pâle → jaune chaud, pas fluo */
+}
+
+.kpi-saving {
+  background: linear-gradient(135deg, #ffedd5, #fdba74); /* orange pastel → orange doux */
+}
+
+/* Icône du calendrier en blanc pour le champ "Mois de suivi" */
+#bloc-periode input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* En mode clair, on remet l'icône du calendrier normale (foncée) */
+body.theme-light #bloc-periode input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* ==== Thème clair amélioré ==== */
+
+body.theme-light {
+  /* nouvelles couleurs globales */
+  --bg: #f4f4f7;
+  --bg-card: #ffffff;
+  --border-soft: rgba(148, 163, 184, 0.4);
+  --text: #111827;
+  --text-soft: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.25);
+  --danger: #dc2626;
+
+  /* fond général vraiment clair */
+  background: #f4f4f7 !important;
+  color: var(--text);
+}
+
+/* Cartes en mode clair */
+body.theme-light .card {
+  background: #ffffff;
+  border-color: rgba(209, 213, 219, 0.9);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* En-têtes de carte */
+body.theme-light .card-header {
+  background: linear-gradient(90deg, #f9fafb, #eef2ff);
+  border-bottom-color: rgba(209, 213, 219, 0.9);
+}
+
+/* Tableaux en mode clair */
+body.theme-light .table-wrapper {
+  background: #ffffff;
+  border-color: rgba(209, 213, 219, 0.9);
+}
+
+body.theme-light .data-table thead {
+  background: #edf1f7 !important;
+  color: #1e293b !important;
+}
+
+body.theme-light .data-table tbody tr:nth-child(odd) {
+  background: #f8fafc !important;
+}
+
+body.theme-light .data-table td {
+  color: #1e293b !important;
+}
+
+/* Inputs / selects / textarea : texte bien lisible */
+body.theme-light input,
+body.theme-light select,
+body.theme-light textarea {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+  font-weight: 500 !important;
+}
+
+/* Titres, labels, en-têtes de tableau */
+body.theme-light h1,
+body.theme-light h2,
+body.theme-light h3,
+body.theme-light label,
+body.theme-light th {
+  color: #1e293b !important;
+}
+
+/* Boutons secondaires (Modifier / Supprimer, menu, etc.) */
+body.theme-light .btn.secondary {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Sidebar en mode clair */
+body.theme-light .sidebar {
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 4px 0 20px rgba(15, 23, 42, 0.15);
+}
+
+body.theme-light .sidebar-menu button:hover {
+  background: rgba(209, 213, 219, 0.6);
+}
+
+/* Fond des graphiques (Chart.js) en mode clair */
+body.theme-light canvas {
+  background-color: #ffffff !important;
+}
+/* ==== Corrections de lisibilité en mode clair ==== */
+
+/* 1) Analyse du mois + Analyse annuelle (fond sombre à corriger) */
+body.theme-light .summary-analysis {
+  background: #f9fafb !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+body.theme-light .summary-analysis h3,
+body.theme-light .summary-analysis p {
+  color: #111827 !important;
+}
+
+/* 2) Ratios annuels (texte trop sombre / peu lisible) */
+body.theme-light .year-ratios {
+  color: #111827 !important;
+}
+
+body.theme-light .year-ratios li span {
+  color: #111827 !important;
+}
+
+/* 3) Bouton "Mode lecture" (restait en style sombre) */
+body.theme-light .btn-readonly {
+  background: #e5e7eb !important;
+  border-color: #cbd5e1 !important;
+  color: #111827 !important;
+}
+
+body.theme-light .btn-readonly.readonly-on {
+  background: #fee2e2 !important;
+  border-color: #f97373 !important;
+  color: #b91c1c !important;
+}
+
+/* 4) Petits textes (small-text) trop clairs en mode clair */
+body.theme-light .small-text {
+  color: #4b5563 !important;   /* gris un peu plus foncé */
+  font-weight: 500;            /* un poil plus épais */
+}
+
+/* Ajustement spécial pour les petits textes des cartes du bas (Accueil) */
+body.theme-light .home-tool-card .small-text {
+  font-size: 0.72rem !important;   /* un peu plus petit que le reste */
+  line-height: 1.4;
+  color: #6b7280 !important;       /* gris plus doux, comme l'analyse du mois */
+  font-weight: 400 !important;     /* plus fin, moins "gras" que le titre */
+  margin-top: 2px;
+}
+
+/* 5) Menus déroulants : texte plus lisible en clair */
+body.theme-light select {
+  color: #111827 !important;
+}
+
+/* Quand c'est possible (selon le navigateur), on force aussi la couleur dans la liste */
+body.theme-light select option {
+  color: #111827;
+  background: #ffffff;
+}
+
+/* =========================================================
+   MODE CLAIR (body.theme-light)
+   ========================================================= */
+
+body.theme-light {
+  /* variables plus claires */
+  --bg: #f3f4f6;
+  --bg-card: #ffffff;
+  --text: #111827;       /* texte presque noir */
+  --text-soft: #4b5563;  /* gris foncé lisible */
+  --border-soft: rgba(148,163,184,0.4);
+
+  background: #f3f4f6;   /* fond uniforme, plus de tache noire */
+  color: var(--text);
+}
+
+/* Cartes & en-têtes */
+body.theme-light .card {
+  background: #ffffff;
+  border-color: rgba(148,163,184,0.4);
+  box-shadow: 0 14px 30px rgba(15,23,42,0.08);
+}
+
+body.theme-light .card-header {
+  background: #f9fafb;
+  border-bottom: 1px solid rgba(148,163,184,0.4);
+}
+
+body.theme-light .card-header h2 {
+  color: #111827;
+}
+
+/* Textes généraux */
+body.theme-light .small-text {
+  color: var(--text-soft);
+}
+
+body.theme-light p,
+body.theme-light li,
+body.theme-light span,
+body.theme-light label {
+  color: var(--text);
+}
+
+/* Champs de formulaire */
+body.theme-light .form-row input,
+body.theme-light .form-row select,
+body.theme-light textarea {
+  background: #ffffff;
+  color: #111827;
+  border-color: rgba(148,163,184,0.7);
+}
+
+body.theme-light .form-row input:focus,
+body.theme-light .form-row select:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 1px rgba(14,165,233,0.4);
+}
+
+/* Options des listes déroulantes (menus) */
+body.theme-light select,
+body.theme-light select option {
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.85rem;
+}
+
+/* Boutons secondaires et "mode lecture" */
+body.theme-light .btn.secondary,
+body.theme-light .btn-readonly {
+  background: #f3f4f6;
+  color: #111827;
+  border-color: rgba(148,163,184,0.8);
+}
+
+body.theme-light .btn.secondary:hover,
+body.theme-light .btn-readonly:hover {
+  background: #e5e7eb;
+}
+
+/* Tableaux (historique, journal, dernières opérations) */
+body.theme-light .table-wrapper {
+  background: #ffffff;
+  border-color: rgba(148,163,184,0.5);
+}
+
+body.theme-light .data-table thead {
+  background: #e5e7eb;
+}
+
+body.theme-light .data-table th {
+  color: #111827;
+}
+
+body.theme-light .data-table td {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+body.theme-light .data-table tbody tr:nth-child(odd) {
+  background: #f9fafb;
+}
+
+/* Inputs des taux de change */
+body.theme-light .rates-table input {
+  background: #ffffff;
+  color: #111827;
+}
+
+/* Bloc "Analyse du mois" et "Analyse annuelle" */
+body.theme-light .summary-analysis {
+  background: #fefce8; /* jaune très léger */
+  border-color: rgba(234, 179, 8, 0.4);
+}
+
+body.theme-light .summary-analysis h3 {
+  color: #92400e;
+}
+
+/* Légendes sous les graphiques */
+body.theme-light .legend {
+  color: #111827;
+}
+
+/* Texte des ratios du mois / de l'année */
+body.theme-light .summary-ratios {
+  background: #f9fafb;
+  border-color: rgba(129,140,248,0.4);
+}
+
+body.theme-light .summary-ratios h3 {
+  color: #111827;
+}
+/* ===== Correctifs finaux mode clair (lisibilité) ===== */
+
+/* Fond général vraiment clair */
+html.theme-light,
+body.theme-light {
+  background: #f4f4f7 !important;
+  color: #111827 !important;
+}
+
+/* Textes explicatifs (small-text) plus lisibles */
+body.theme-light .small-text {
+  color: #1f2933 !important;
+  font-weight: 500 !important;
+}
+
+/* Menus déroulants (select) : texte bien noir */
+body.theme-light select,
+body.theme-light select option {
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-weight: 500 !important;
+}
+
+/* Menu latéral (sidebar) en mode clair : texte foncé */
+body.theme-light .sidebar {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+body.theme-light .sidebar-header h2 {
+  color: #111827 !important;
+}
+
+body.theme-light .sidebar-menu button {
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
+
+body.theme-light .sidebar-menu button:hover {
+  background: rgba(209, 213, 219, 0.6) !important;
+}
+
+/* Icône de fermeture du menu, plus visible en clair */
+body.theme-light .sidebar-close {
+  color: #6b7280 !important;
+}
+body.theme-light .sidebar-close:hover {
+  color: #111827 !important;
+}
+
+/* Voile gris derrière le menu : moins sombre pour mieux voir l’écran */
+.sidebar-backdrop {
+  background: rgba(15, 23, 42, 0.20) !important;
+}
+
+/* ================================================= */
+/* CORRECTIONS TABLEAUX – MODE CLAIR (SÛR & LISIBLE) */
+/* ================================================= */
+
+.theme-light .table-wrapper {
+  background: #ffffff !important;
+  border: 1px solid rgba(148,163,184,0.35) !important;
+}
+
+/* En-tête du tableau */
+.theme-light .data-table thead {
+  background: #f1f5f9 !important;
+}
+
+.theme-light .data-table th {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+/* Lignes du tableau */
+.theme-light .data-table tbody tr {
+  background: #ffffff !important;
+}
+
+.theme-light .data-table tbody tr:nth-child(odd) {
+  background: #f9fafb !important;
+}
+
+.theme-light .data-table td {
+  color: #111827 !important;
+}
+
+/* ================================================= */
+/* CORRECTION des lignes "Aucune donnée" (mode clair) */
+/* ================================================= */
+
+.theme-light .data-table td {
+  background: #ffffff !important;
+}
+
+.theme-light .data-table td:only-child {
+  background: #f9fafb !important;
+  color: #6b7280 !important;
+  font-style: italic;
+}
+
+/* =============================== */
+/* Boutons toggle "Activer" clair  */
+/* =============================== */
+
+.theme-light .btn-readonly,
+.theme-light .btn.secondary.small-btn {
+  background: #e5e7eb !important;
+  color: #111827 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+}
+
+.theme-light .btn-readonly:hover,
+.theme-light .btn.secondary.small-btn:hover {
+  background: #d1d5db !important;
+}
+
+/* ================================= */
+/* Blocs vides / sans données clairs */
+/* ================================= */
+
+.theme-light .card-body {
+  background: #ffffff !important;
+}
+
+/* Accueil : on ne garde qu'un seul graphique central dans la carte annuelle */
+body[data-page="accueil"] #bloc-courbe-annee h3,
+body[data-page="accueil"] #bloc-courbe-annee .table-wrapper,
+body[data-page="accueil"] #bloc-courbe-annee .year-ratios,
+body[data-page="accueil"] #bloc-courbe-annee .summary-analysis {
+  display: none;
+}
+
+/* On laisse la carte de courbe un peu moins haute pour éviter le scroll */
+body[data-page="accueil"] #bloc-courbe-annee .chart-wrapper {
+  max-height: 280px;
+}
+
+/* Carte "Analyse du mois" à droite de la courbe annuelle */
+.home-analysis-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Le body de la carte occupe tout l'espace sous le header
+   et on centre verticalement le texte à l'intérieur */
+.home-analysis-card .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;   /* centre verticalement le bloc d'analyse */
+}
+
+/* Texte d'analyse dans la carte */
+.home-analysis-card p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+}
+
+/* Couleurs fixes des 4 KPI – comme sur la maquette */
+kpi-card.kpi-expense {
+  background: #2563eb; /* bleu vif */
+  color: #ffffff;
+}
+
+.kpi-card.revenus {
+  background: #22c55e; /* vert vif */
+}
+
+.kpi-card.solde {
+  background: #facc15; /* jaune doré */
+}
+
+.kpi-card.epargne {
+  background: #fb923c; /* orange chaud */
+}
+
+/* Lisibilité sur la carte "Dépenses" (fond bleu foncé) */
+.kpi-card.depenses h3,
+.kpi-card.depenses .kpi-amount {
+  color: #ffffff;
+}
+
+/* --- Ligne outils de l'accueil : style "maquette" --- */
+
+.home-tools-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 10px;       /* même ordre de grandeur que le gap général */
+  margin-top: 0;   /* on enlève le gros trou supplémentaire */
+}
+
+
+.home-tool-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: #f8fafc; /* fond clair comme la maquette */
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.04);
+}
+
+.home-tool-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-tool-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.home-tool-icon {
+  font-size: 16px;
+}
+
+.home-tool-title {
+  line-height: 1.2;
+}
+
+.home-tool-text {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.home-tool-card .btn {
+  white-space: nowrap;
+}
+
+/* Texte des cartes outils (Calculatrice / Historique) :
+   même style que le texte d'analyse du mois, plus petit et plus doux */
+.home-tool-card .home-tool-text.small-text {
+  font-size: 0.80rem !important;   /* plus petit que le titre */
+  line-height: 1.4;
+  color: #6b7280 !important;       /* gris doux, comme Analyse du mois */
+  font-weight: 400 !important;     /* pas gras */
+  margin-top: 2px;
+}
+
+/* Sur ordinateur (largeur >= 769px) : on FORCE la disparition */
+@media (min-width: 769px) {
+  .bottom-nav {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+}
+
+/* ===== Forcer l'affichage du menu bas selon l'appareil ===== */
+
+/* Sur ORDINATEUR : on cache la barre du bas, quoi qu'il arrive */
+body.device-desktop .bottom-nav {
+  display: none !important;
+}
+
+/* Sur TÉLÉPHONE : on montre la barre du bas */
+body.device-mobile .bottom-nav {
+  display: flex !important;
+}
+
+/* === ÉCRAN SAISIE – style inspiré maquette tablette === */
+
+.card[data-block="saisie"] .card-body {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Contexte mois / membre */
+.card[data-block="saisie"] .saisie-context {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.card[data-block="saisie"] .saisie-member-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.card[data-block="saisie"] .saisie-member-line select {
+  min-width: 160px;
+}
+
+/* Lien bleu "Ajouter un membre" */
+.card[data-block="saisie"] .link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 4px;
+  font-size: 0.88rem;
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.card[data-block="saisie"] .link-button:hover {
+  color: #1d4ed8;
+}
+
+/* Onglets Dépense / Revenu / Épargne */
+.saisie-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin: 8px 0 16px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e5edff;
+}
+
+.saisie-tab {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: transparent;
+  color: #111827;
+}
+
+.saisie-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+/* Un seul formulaire visible à la fois */
+.operation-form {
+  display: block;
+}
+
+.operation-form.is-hidden {
+  display: none;
+}
+
+/* Formulaire plus "mobile" : labels au-dessus, champs pleine largeur */
+.card[data-block="saisie"] .form-grid {
+  display: block;
+}
+
+.card[data-block="saisie"] .form-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.card[data-block="saisie"] label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.card[data-block="saisie"] input[type="text"],
+.card[data-block="saisie"] input[type="number"],
+.card[data-block="saisie"] select {
+  width: 100%;
+}
+
+.card[data-block="saisie"] .amount-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Ligne "Calculer / convertir" et bouton principal */
+.saisie-extra-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.saisie-actions-row .wide-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.card[data-block="saisie"] .small-text {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+/* Conteneur de texte "Analyse du mois" (Accueil + Analyse) */
+#summaryAdviceHome,
+#summaryAdvice {
+  height: 100%;
+  display: flex;
+  align-items: stretch;        /* on laisse le contenu prendre toute la hauteur */
+}
+
+/* Bloc interne avec les deux zones (haut / bas) */
+.analysis-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* centre l’ensemble dans la carte */
+  gap: 0.5rem;               /* petit espace entre bloc du haut et du bas */
+  width: 100%;
+  height: 100%;
+}
+
+/* Chaque moitié de texte (alerte en haut, comparaison en bas) */
+.analysis-half {
+  display: flex;
+  align-items: flex-start;   /* texte bien aligné à gauche */
+  justify-content: flex-start;
+  padding: 4px 12px;
+}
+
+/* Petite icône à gauche du texte */
+.analysis-icon {
+  margin-right: 6px;
+  font-size: 0.9rem;
+}
+
+/* Texte d'analyse – phrases courtes */
+.analysis-text {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+/* Trait de séparation au milieu de la carte */
+.analysis-separator {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.5);
+  margin: 4px 12px;
+}
+
+
+/* Couleurs et clignotement du ratio Dépenses / Revenus */
+#ratioExpInc.ratio-ok {
+  color: #16a34a;           /* vert */
+  font-weight: 500;
+}
+
+#ratioExpInc.ratio-warning {
+  color: #d97706;           /* orange */
+  font-weight: 600;
+}
+
+#ratioExpInc.ratio-danger {
+  color: #b91c1c;           /* rouge foncé */
+  font-weight: 700;
+}
+
+#ratioExpInc.ratio-blink {
+  animation: ratio-blink 1.2s infinite;
+}
+
+@keyframes ratio-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+/* Icône et textes dans le bandeau de contexte */
+.filter-icon {
+  font-size: 1rem;
+  margin-right: 4px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-label {
+  font-size: 0.78rem;
+  color: #6b7280;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+/* ===== Modale "Ajouter un nouveau membre" ===== */
+
+.member-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;               /* cachée par défaut */
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+/* quand la classe est ajoutée en JS */
+.member-modal-visible {
+  display: flex;
+}
+
+.member-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55); /* fond bien grisé */
+}
+
+.member-modal-dialog {
+  position: relative;
+  z-index: 1101;
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+  padding: 16px 18px 14px;
+}
+
+.member-modal-dialog h2 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;          /* plus discret que les gros titres */
+  font-weight: 600;
+  color: #0f172a;
+  text-align: center;
+}
+
+.modal-form-row {
+  margin-top: 4px;
+}
+
+.modal-form-row label {
+  font-size: 0.82rem;
+}
+
+.member-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Alerte budget dans le texte "Analyse du mois" */
+
+.budget-ok {
+  color: #1a7f37; /* vert */
+}
+
+.budget-warning {
+  color: #b46900; /* orange */
+}
+
+.budget-danger {
+  color: #b42318; /* rouge */
+  animation: budget-pulse 1.5s infinite;
+}
+
+@keyframes budget-pulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  50%  { transform: scale(1.02); opacity: 0.85; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+
+/* Repli complet des blocs Revenu / Dépense */
+#bloc-saisie .saisie-group h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+#bloc-saisie .saisie-group.collapsed > *:not(h3) {
+  display: none !important;
+}
+
+/* Bandeau d'alerte budget sur la page Saisie */
+.budget-banner {
+  margin: 8px 16px 0 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  display: none;
+}
+
+.budget-banner.budget-warning {
+  background: #fffbeb;
+  border: 1px solid #f97316;
+  color: #92400e;
+}
+
+.budget-banner.budget-danger {
+  background: #fef2f2;
+  border: 1px solid #ef4444;
+  color: #991b1b;
+  animation: budget-pulse 1.5s infinite;
+}
+
+@keyframes budget-pulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  50%  { transform: scale(1.02); opacity: 0.85; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* Sous-menu Outils / Historique */
+.outils-menu-card .card-body {
+  padding-bottom: 8px;
+}
+
+.outils-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.outils-tab {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border: 1px solid #cbd5f5;
+  background: #e5e7eb;
+  color: #374151;
+  cursor: pointer;
+}
+
+.outils-tab.active {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* Masquer les groupes d'outils non actifs */
+article[data-outils-group].outils-hidden {
+  display: none !important;
+}
+
+/* Masquer les KPI sur la page Outils / Historique */
+body[data-page="outils"] .dashboard-kpis {
+  display: none;
+}
+
+.summary-home-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;       /* espace entre les blocs */
+  height: 100%;
+}
+
+.advice-separator {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 0;
+}
+
+/* Réduction de l’espace entre les 4 KPI et la courbe annuelle (ACCUEIL) */
+body[data-page="accueil"] .row-grid.row-charts {
+  margin-top: -14px;  /* remonte le bloc des courbes vers les KPI */
+}
+
+/* ===== Page ANALYSE : graphiques côte à côte sur grand écran ===== */
+
+body[data-page="analyse"] article[data-block="courbe-mois"],
+body[data-page="analyse"] article[data-block="courbe-annee"] {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 0.75rem); /* deux cartes de même largeur */
+}
+
+/* Sur mobile / écran étroit : on repasse en colonne */
+@media (max-width: 900px) {
+  body[data-page="analyse"] article[data-block="courbe-mois"],
+  body[data-page="analyse"] article[data-block="courbe-annee"] {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* ===== Page ANALYSE : mise en page des graphiques + analyse ===== */
+
+/* Deux graphiques côte à côte sur grand écran */
+body[data-page="analyse"] article[data-block="courbe-annee"],
+body[data-page="analyse"] article[data-block="courbe-mois"] {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 0.75rem); /* moitié de la ligne chacun */
+}
+
+/* Carte "Analyse du mois" en dessous, sur toute la largeur */
+body[data-page="analyse"] article[data-block="home-analyse"] {
+  display: block;
+  width: 100%;
+  clear: both;          /* force à passer sous les deux graphiques */
+  margin-top: 0.75rem;  /* petit espace au-dessus pour respirer */
+}
+
+/* Sur mobile : on remet tout en colonne */
+@media (max-width: 900px) {
+  body[data-page="analyse"] article[data-block="courbe-annee"],
+  body[data-page="analyse"] article[data-block="courbe-mois"],
+  body[data-page="analyse"] article[data-block="home-analyse"] {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* ===== Mise en page spécifique de la page ANALYSE ===== */
+
+/* Les 4 cartes d'analyse : deux colonnes sur PC */
+body[data-page="analyse"] article[data-block="courbe-annee"],
+body[data-page="analyse"] article[data-block="home-analyse"],
+body[data-page="analyse"] article[data-block="courbe-mois"],
+body[data-page="analyse"] article[data-block="year-ratios"] {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 0.75rem); /* 2 colonnes */
+}
+
+/* Option : assurer une hauteur minimum pour aligner visuellement */
+body[data-page="analyse"] article[data-block="courbe-annee"],
+body[data-page="analyse"] article[data-block="courbe-mois"] {
+  min-height: 360px; /* hauteur des cartes avec graphiques */
+}
+
+body[data-page="analyse"] article[data-block="home-analyse"],
+body[data-page="analyse"] article[data-block="year-ratios"] {
+  min-height: 260px; /* hauteur des cartes texte / ratios */
+}
+
+/* Un petit espace entre la 1ère ligne (graphiques) et la 2e (analyses) */
+body[data-page="analyse"] article[data-block="courbe-mois"],
+body[data-page="analyse"] article[data-block="year-ratios"] {
+  margin-top: 0.75rem;
+}
+
+/* Sur mobile : tout passe en colonne pleine largeur */
+@media (max-width: 900px) {
+  body[data-page="analyse"] article[data-block="courbe-annee"],
+  body[data-page="analyse"] article[data-block="home-analyse"],
+  body[data-page="analyse"] article[data-block="courbe-mois"],
+  body[data-page="analyse"] article[data-block="year-ratios"] {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
+/* Grille principale de la page Analyse */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 70% 30%;
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Les 4 cartes prennent toute la hauteur de leur cellule */
+.analysis-grid > .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Corps extensible pour les cartes longues (graphe, ratios) */
+.analysis-grid .card-body {
+  flex: 1;
+}
+
+/* Optionnel : sur mobile, tout passe en colonne */
+@media (max-width: 900px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   RESET de la mise en page ANALYSE
+   On laisse la grille .row-grid.row-charts gérer les largeurs
+   ========================= */
+
+body[data-page="analyse"] .row-grid.row-charts {
+  display: grid;
+  grid-template-columns: 2.3fr 1.2fr;  /* même ratio que sur Accueil */
+  gap: 16px;                           /* même espacement que partout */
+}
+
+/* Les 4 cartes redeviennent des éléments normaux de la grille */
+body[data-page="analyse"] article[data-block="courbe-annee"],
+body[data-page="analyse"] article[data-block="home-analyse"],
+body[data-page="analyse"] article[data-block="courbe-mois"],
+body[data-page="analyse"] article[data-block="year-ratios"] {
+  display: block;   /* plus de inline-block */
+  width: auto;      /* la grille gère la largeur */
+  margin-top: 0;    /* plus de décalage vertical supplémentaire */
+}
+
+/* Harmonisation de la carte "Analyse du mois" (Accueil + Analyse) */
+.home-analysis-card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;     /* Centre verticalement le contenu dans la carte */
+}
+
+/* Contenu textuel de l'analyse du mois */
+#summaryAdviceHome {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ligne de séparation entre le texte rouge et le texte noir */
+#summaryAdviceHome hr {
+  margin: 18px 0;              /* Gros espace au-dessus et en dessous de la ligne */
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+/* ===== PAGE ANALYSE : centrage parfait de "Analyse du mois" ===== */
+
+body[data-page="analyse"] article[data-block="home-analyse"] .card-body {
+  display: flex;
+  align-items: center;      /* centre verticalement le bloc */
+  padding: 0;               /* on enlève le padding parasite */
+}
+
+/* Conteneur du texte */
+body[data-page="analyse"] article[data-block="home-analyse"] #summaryAdviceHome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* centre le contenu */
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Trait de séparation : AU MILIEU */
+body[data-page="analyse"] article[data-block="home-analyse"] hr {
+  margin: 120px 0;
+}
+
+body[data-page="analyse"] article[data-block="home-analyse"] .card-body {
+  display: flex;
+  align-items: center;
+}
+
+body[data-page="analyse"] article[data-block="home-analyse"] .summary-home-wrapper {
+  justify-content: center;
+}
+
+/* Sélection multiple : mise en forme des cases à cocher */
+.table-actions {
+  margin: 4px 0 8px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  width: 28px;
+  text-align: center;
+}
+
+/* ----- Outils & historique : Historique + Journal empilés ----- */
+
+/* 1) Cacher les vieux boutons Export / Imprimer au-dessus de l'historique */
+#exportHistoryMonthBtn,
+#exportHistoryYearBtn,
+#printHistoryBtn {
+  display: none;
+}
+
+/* 2) Mettre Historique détaillé + Journal des suppressions l'un AU-DESSUS de l'autre */
+.row-grid.row-history-tools {
+  grid-template-columns: minmax(0, 1fr); /* une seule colonne bien large */
+}
+
+/* 3) Journal en premier, Historique en dessous */
+.row-history-tools [data-block="journal"] {
+  order: 1;
+}
+.row-history-tools [data-block="historique"] {
+  order: 2;
+}
+
+/* 4) Boutons "Sélection" plus petits et discrets */
+#deleteSelectedHistoryBtn,
+#restoreSelectedJournalBtn {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* Petite aération des cartes Historique / Journal */
+.row-history-tools .card.section-collapsible {
+  padding-bottom: 8px;
+}
+
+/* === MENU CONTEXTUEL RÉGLAGES === */
+.settings-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;  /* collé à gauche, proche du menu */
+  z-index: 9999;
+}
+
+/* === FENÊTRE DÉTAIL POUR UN RÉGLAGE === */
+.settings-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.settings-detail-overlay.hidden {
+  display: none;
+}
+
+.settings-detail-panel {
+  width: 95%;
+  max-width: 540px;
+  max-height: 90vh;
+
+  /* Fond et texte synchronisés avec le thème */
+  background: var(--bg-card);
+  color: var(--text);
+
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-detail-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.settings-detail-body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.settings-menu.hidden {
+  display: none;
+}
+
+.settings-menu-panel {
+  margin-top: 80px;
+  margin-left: 80px;      /* il “sort” visuellement du menu gauche */
+  width: 320px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+  padding: 16px 0 8px;
+}
+
+.settings-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-menu-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.settings-menu-close {
+  border: none;
+  background: transparent;
+  color: #f5f5f5;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.settings-menu-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.settings-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.settings-menu-item:last-child {
+  border-bottom: none;
+}
+
+.settings-menu-icon {
+  margin-right: 12px;
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+.settings-menu-label {
+  flex: 1;
+  text-align: left;
+}
+
+.settings-menu-chevron {
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+/* On cache complètement la section Réglages de la page principale */
+.row-settings {
+  display: none;
+}
+
+/* Masquer totalement la rangée Réglages de l'écran principal */
+section.row-grid.row-settings {
+  display: none !important;
+}
+
+section.row-grid.row-settings {
+  display: none !important;
+}
+
+/* === MENU CONTEXTUEL RÉGLAGES – VERSION ANIMÉE === */
+
+.settings-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;  /* collé à gauche, proche du menu */
+  z-index: 9999;
+}
+
+/* Caché par défaut via la classe .hidden (gérée en JS) */
+.settings-menu.hidden {
+  display: none;
+}
+
+/* Fond noir derrière le panneau (cliquable pour fermer) */
+.settings-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+/* Panneau qui “sort” visuellement du menu latéral */
+.settings-menu-panel {
+  margin-top: 80px;
+  margin-left: 80px;        /* donne l’impression qu’il sort du menu */
+  width: 320px;
+ background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+  padding: 16px 0 8px;
+  position: relative;
+  z-index: 1;
+
+  /* état de départ (fermé) */
+  transform: translateX(-16px) translateY(-8px);
+  opacity: 0;
+  transition:
+    transform 0.22s ease-out,
+    opacity 0.22s ease-out;
+}
+
+/* état ouvert (glisse en place) */
+.settings-menu-panel.open {
+  transform: translateX(0) translateY(0);
+  opacity: 1;
+}
+
+/* Header du panneau */
+.settings-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-menu-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.settings-menu-close {
+  border: none;
+  background: transparent;
+  color: #f5f5f5;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Liste des réglages */
+.settings-menu-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.settings-menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.settings-menu-item:last-child {
+  border-bottom: none;
+}
+
+.settings-menu-icon {
+  margin-right: 12px;
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+.settings-menu-label {
+  flex: 1;
+  text-align: left;
+}
+
+.settings-menu-chevron {
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+/* ========= RÉGLAGES – RESET COMPLET DU STYLE ========= */
+
+/* Conteneur de l’overlay */
+.settings-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;               /* caché par défaut */
+  align-items: flex-start;
+  justify-content: flex-start;
+  pointer-events: none;        /* on laissera le panneau interagir */
+}
+
+/* Quand la classe .hidden est retirée par le JS */
+.settings-menu:not(.hidden) {
+  display: flex;
+}
+
+/* Fond gris derrière le panneau */
+.settings-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: auto;       /* on pourra cliquer dessus plus tard si on veut le fermer */
+}
+
+/* Panneau principal des réglages */
+.settings-menu-panel {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+  margin-top: 80px;
+  margin-left: 80px;
+  width: 320px;
+  max-width: calc(100% - 40px);
+  background: var(--bg-card);
+  color: var(--text);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 16px 0 8px;
+
+  /* IMPORTANT : on enlève toute opacité / transform,
+     le panneau est VISIBLE dès que l’overlay est affiché */
+  opacity: 1;
+  transform: none;
+}
+
+/* Header du panneau */
+.settings-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.settings-menu-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.settings-menu-close {
+  border: none;
+  background: transparent;
+  color: #f5f5f5;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Liste des entrées */
+.settings-menu-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.settings-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.settings-menu-item:last-child {
+  border-bottom: none;
+}
+
+.settings-menu-icon {
+  margin-right: 12px;
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+.settings-menu-label {
+  flex: 1;
+}
+
+.settings-menu-chevron {
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+/* Le <li> qui contient "Réglages" + son sous-menu */
+.sidebar-item.has-submenu {
+  position: relative;
+}
+
+/* Panneau flottant des réglages, SOUS la ligne "Réglages" */
+/* Panneau flottant des réglages, SOUS la ligne "Réglages" */
+.sidebar-submenu {
+  position: absolute;
+  top: 100%;          /* le panneau commence juste sous le <li> "Réglages" */
+  left: 100%;         /* à droite de la sidebar */
+  margin-top: 6px;    /* petit espace entre "Réglages" et le panneau */
+  margin-left: 8px;
+  list-style: none;
+  padding: 8px 12px;
+  background: var(--sidebar-bg);    /* même fond que la sidebar */
+  color: var(--sidebar-fg);         /* même couleur de texte */
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.6);
+  min-width: 240px;
+
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.30s ease-out, transform 0.30s ease-out;
+}
+
+/* === Override pour suivre le thème === */
+
+/* Thème CLAIR : fond clair */
+body.theme-light .sidebar-submenu {
+  background: #ffffff; /* blanc */
+  color: #111827;      /* texte foncé */
+}
+
+/* Thème SOMBRE : fond sombre lisible */
+body.theme-dark .sidebar-submenu {
+  background: #020617; /* bleu nuit sombre */
+  color: #e5e7eb;      /* texte clair */
+}
+
+/* Quand l’élément a encore la classe .hidden → invisible */
+.sidebar-submenu.hidden {
+  display: block;                  /* on laisse block pour l’animation */
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+}
+
+/* Quand il n’a PLUS la classe .hidden → visible */
+.sidebar-submenu:not(.hidden) {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+
+.sidebar-submenu button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 6px 0;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sidebar-submenu button:hover {
+  text-decoration: underline;
+}
+
+/* ===================================================== */
+/*   RÉGLAGES : FOND ALIGNÉ SUR LA SIDEBAR (2 THÈMES)    */
+/* ===================================================== */
+
+body.theme-light .sidebar-submenu,
+body.theme-dark .sidebar-submenu {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-fg);
+}
+
+.sidebar-item button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  padding: 10px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Flèche de sous-menu dans la sidebar (Réglages, Apparence & affichage) */
+.sidebar-item button .settings-arrow {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+
+.hidden {
+  display: none;
+}
+
+/* ===== Fenêtres modales (PIN) ===== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55); /* fond assombri */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--card-bg, #ffffff);
+  color: inherit;
+  width: 90%;
+  max-width: 380px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+  animation: modal-slide-down 0.25s ease-out;
+}
+
+.modal-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@keyframes modal-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Sous-menu "Apparence & affichage", aligné sur sa propre ligne */
+.settings-submenu {
+  position: absolute;
+  top: 0;              /* aligné verticalement sur "Apparence & affichage" */
+  left: 100%;          /* à droite du panneau Réglages */
+  margin-left: 8px;
+  padding: 10px 12px;
+  background: var(--sidebar-bg);    /* même fond que Réglages et la sidebar */
+  color: var(--sidebar-fg);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.6);
+  min-width: 260px;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.30s ease-out, transform 0.30s ease-out;
+  z-index: 1300;
+}
+
+.settings-submenu.hidden {
+  display: block;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+}
+
+.settings-submenu:not(.hidden) {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+
+.settings-subsection {
+  margin-bottom: 10px;
+}
+
+.settings-subsection label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+.settings-subsection select {
+  width: 100%;
+}
+
+/* ================================
+   Réglages : adaptation aux thèmes
+   ================================ */
+
+/* En thème clair : cartes de réglages claires */
+body.theme-light .settings-detail-panel,
+body.theme-light .settings-menu-panel,
+body.theme-light .settings-submenu {
+  background: #ffffff;
+  color: #111827;
+}
+
+body.theme-dark .settings-detail-panel,
+body.theme-dark .settings-menu-panel,
+body.theme-dark .settings-submenu {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* ================================
+   Réglages contextuels : couleurs
+   (panneaux flottants à gauche)
+   ================================ */
+
+/* --- Thème clair --- */
+body.theme-light .settings-menu,
+body.theme-light .settings-detail-overlay {
+  /* voile léger au lieu du gros fond noir */
+  background: rgba(15, 23, 42, 0.22);
+}
+
+body.theme-light .settings-menu-panel,
+body.theme-light .settings-detail-panel {
+  /* cartes blanches, texte foncé */
+  background: #ffffff;
+  color: #111827;
+}
+
+/* --- Thème sombre --- */
+body.theme-dark .settings-menu,
+body.theme-dark .settings-detail-overlay {
+  background: rgba(0, 0, 0, 0.70);
+}
+
+body.theme-dark .settings-menu-panel,
+body.theme-dark .settings-detail-panel {
+  /* bleu nuit, plus clair que le fond général */
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* ===================================================== */
+/*        MODE SOMBRE : KPI + BLOCS D'ANALYSE PRO        */
+/* ===================================================== */
+
+/* 1) Pastilles de filtre (Période / Membre) plus cohérentes en dark */
+body.theme-dark .filter-chip {
+  background: #020617;
+  border-color: rgba(148,163,184,0.7);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+}
+
+body.theme-dark .filter-chip label {
+  color: #e5e7eb;
+}
+
+body.theme-dark .filter-chip input,
+body.theme-dark .filter-chip select {
+  color: #e5e7eb;
+}
+
+/* 2) KPI : vrais panneaux dark avec teinte colorée */
+body.theme-dark .kpi-card {
+  background: radial-gradient(circle at top left, #0b1120, #020617);
+  border: 1px solid rgba(148,163,184,0.7);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+  color: #e5e7eb;
+}
+
+body.theme-dark .kpi-card .kpi-title,
+body.theme-dark .kpi-card .kpi-period,
+body.theme-dark .kpi-card .kpi-subtitle {
+  color: #e5e7eb;
+}
+
+body.theme-dark .kpi-card .kpi-amount {
+  color: #f9fafb;
+}
+
+/* Teintes par KPI, mais en version sombre */
+body.theme-dark .kpi-expense {
+  background: linear-gradient(135deg, #020617, #1d4ed8);
+}
+
+body.theme-dark .kpi-income {
+  background: linear-gradient(135deg, #022c22, #16a34a);
+}
+
+body.theme-dark .kpi-balance {
+  background: linear-gradient(135deg, #1f2937, #facc15);
+}
+
+body.theme-dark .kpi-saving {
+  background: linear-gradient(135deg, #431407, #ea580c);
+}
+
+/* Icône ronde des KPI en mode sombre */
+body.theme-dark .kpi-icon {
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(148, 163, 184, 0.4);
+}
+
+/* 3) Blocs "Analyse du mois" / "Analyse annuelle" / Ratios & légendes */
+body.theme-dark .summary-analysis,
+body.theme-dark .summary-ratios {
+  background: #020617;
+  border-color: rgba(148,163,184,0.7);
+}
+
+body.theme-dark .summary-analysis h3,
+body.theme-dark .summary-analysis p,
+body.theme-dark .summary-ratios h3,
+body.theme-dark .summary-ratios li span {
+  color: #e5e7eb;
+}
+
+body.theme-dark .legend {
+  color: #e5e7eb;
+}
+
+/* 4) Cartes du bas (graphiques, ratios) un peu mieux détachées */
+body.theme-dark .card {
+  background: #020617;
+  border-color: rgba(148,163,184,0.7);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+}
+
+body.theme-dark .card-header h2 {
+  color: #e5e7eb;
+}
+
+/* ===================================================== */
+/*       TABLEAUX : MODE SOMBRE LISIBLES ET PROPRES      */
+/* ===================================================== */
+
+/* Lignes et texte des tableaux en mode sombre */
+body.theme-dark .data-table th,
+body.theme-dark .data-table td {
+  color: #e5e7eb !important;
+}
+
+/* Zebra + fond des lignes */
+body.theme-dark .data-table tbody tr {
+  background: #020617;
+}
+
+body.theme-dark .data-table tbody tr:nth-child(odd) {
+  background: #020617;
+}
+
+body.theme-dark .data-table tbody tr:nth-child(even) {
+  background: #02081f;
+}
+
+/* Survol : légère mise en avant */
+body.theme-dark .data-table tbody tr:hover {
+  background: #030b1f;
+}
+
+/* Lignes “vides” (aucune opération) */
+body.theme-dark .empty-row,
+body.theme-dark td.empty-row {
+  background: transparent;
+  color: #9ca3af;
+}
+
+/* Checkboxes dans les tableaux (sélection) */
+body.theme-dark .data-table input[type="checkbox"] {
+  accent-color: #f97316; /* petit orange lisible */
+}
+
+/* ===================================================== */
+/*   INPUT TYPE="MONTH" : ICÔNE VISIBLE EN MODE SOMBRE   */
+/* ===================================================== */
+
+/* Tous les sélecteurs de mois en mode sombre : icône claire */
+body.theme-dark input[type="month"] {
+  color: #e5e7eb;
+}
+
+body.theme-dark input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(1); /* transforme l’icône pour qu’elle devienne claire */
+}
+
+/* Pour Firefox (icône interne) : on force une couleur lisible */
+body.theme-dark input[type="month"]::-moz-focus-inner {
+  color: #e5e7eb;
+}
+
+/* ================================================================= */
+/*   FORCAGE DU SOUS-MENU "RÉGLAGES" EN THÈME CLAIR (FOND BLANC)     */
+/* ================================================================= */
+
+body.theme-light #settingsSubmenu {
+  background: #ffffff !important;            /* même fond que les cartes */
+  color: #111827 !important;                 /* texte bien foncé */
+  border-radius: 16px;
+  border: 1px solid rgba(148,163,184,0.45);
+  box-shadow: 0 18px 40px rgba(15,23,42,0.20);
+}
+
+/* Texte des lignes du sous-menu */
+body.theme-light #settingsSubmenu button span,
+body.theme-light #settingsSubmenu button {
+  color: #111827 !important;
+}
+
+/* Icônes (🔒, 📁, 🔔…) légèrement plus visibles */
+body.theme-light #settingsSubmenu button {
+  opacity: 0.95;
+}
+
+/* ===================================================== */
+/*                HEADER EN MODE SOMBRE                  */
+/* ===================================================== */
+
+body.theme-dark .app-header {
+  background: linear-gradient(135deg, #0b1120, #020617) !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(148,163,184,0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+}
+
+/* Header : titre très lisible en sombre */
+body.theme-dark .app-header h1 {
+  color: #f1f5f9 !important;  /* Blanc premium */
+  letter-spacing: 1px;
+}
+
+body.theme-dark .app-header p {
+  color: #cbd5e1 !important; /* Sous-texte gris clair */
+}
+
+
+/* Bouton "mode lecture" */
+body.theme-dark .toggle-reading-mode {
+  background: #1e293b !important;
+  color: #e5e7eb !important;
+  border-color: rgba(148,163,184,0.4) !important;
+}
+
+body.theme-dark .toggle-reading-mode:hover {
+  background: #334155 !important;
+}
+
+/* Bouton "tutoriel" */
+body.theme-dark #openTutorialBtn {
+  background: #1e293b !important;
+  color: #e5e7eb !important;
+  border-color: rgba(148,163,184,0.4) !important;
+}
+
+body.theme-dark #openTutorialBtn:hover {
+  background: #334155 !important;
+}
+
+/* Icône du menu (burger) */
+body.theme-dark .hamburger-btn {
+  background: #1e293b !important;
+  color: #e5e7eb !important;
+  border-color: rgba(148,163,184,0.4) !important;
+}
+
+body.theme-dark .hamburger-btn:hover {
+  background: #334155 !important;
+}
+
+/* Titres des cartes outils en mode sombre */
+body.theme-dark .home-tool-title {
+  color: #e2e8f0 !important;      /* Gris clair premium */
+  font-weight: 600;
+}
+
+/* Texte descriptif en dessous */
+body.theme-dark .home-tool-text {
+  color: #cbd5e1 !important;      /* Gris clair lisible */
+}
+
+/* ===================================================== */
+/*    TITRE APPLICATION + TITRE PAGE EN MODE SOMBRE      */
+/* ===================================================== */
+
+body.theme-dark .app-header .app-name {
+  color: #f1f5f9 !important;       /* blanc premium (titres d'apps pros) */
+  font-weight: 700 !important;
+  letter-spacing: 1px;
+}
+
+body.theme-dark .app-header #pageTitle {
+  color: #e2e8f0 !important;       /* gris clair très lisible */
+  font-weight: 600 !important;
+}
+
+/* ===================================================== */
+/*      STYLE GLOBAL POUR TOUS LES BOUTONS SECONDAIRES   */
+/*        Harmonisation avec le bouton bleu principal     */
+/* ===================================================== */
+
+.main-action-btn {
+  background: #0284c7 !important;     /* BLEU PRINCIPAL */
+  color: #ffffff !important;           /* Texte blanc */
+  border: none !important;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+
+.main-action-btn:hover {
+  background: #0369a1 !important;     /* BLEU FONCÉ HOVER */
+}
+
+/* Texte intérieur pour les boutons "link" (ex: Voir l'historique) */
+.main-action-btn span {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   MODE "PC COMPACT" POUR TÉLÉPHONE
+   Même disposition que l'ordinateur, mais en version réduite.
+   (écrans ≤ 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+
+  /* Conteneur principal compact */
+  .app {
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 6px 12px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* En-tête compact */
+  .app-header {
+    padding: 6px 10px;
+    margin-bottom: 8px;
+  }
+
+  .header-text h1 {
+    font-size: 1.1rem;
+  }
+
+  .header-text p {
+    font-size: 0.85rem;
+  }
+
+  /* Filtres : même disposition qu'en PC, mais réduits */
+  .dashboard-filters {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  /* === KPI (4 cartes) → même mise en page qu'en PC, mais plus petits === */
+  .dashboard-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* garde les 4 colonnes */
+    gap: 8px;
+  }
+
+  .kpi-card {
+    min-height: 130px;     /* hauteur réduite */
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+
+  .kpi-main {
+    font-size: 1.2rem;     /* plus petit */
+  }
+
+  .kpi-footer {
+    font-size: 0.80rem;
+  }
+
+  /* === GRILLES (Accueil / Analyse / Outils / Saisie) === */
+  .row-grid,
+  .analysis-grid,
+  .home-tools-row {
+    display: grid;
+    gap: 10px;
+  }
+
+  /* On garde la même grille PC */
+  .analysis-grid {
+    grid-template-columns: 70% 30%;
+  }
+
+  .home-tools-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Cartes compactes */
+  .card {
+    padding: 10px 12px;
+  }
+
+  .card-header h2,
+  .card-header h3 {
+    font-size: 1rem;
+  }
+
+  .card-body {
+    padding-top: 6px;
+    font-size: 0.9rem;
+  }
+
+  /* Graphiques plus petits mais côte à côte comme PC */
+  .chart-container canvas {
+    max-height: 180px;
+  }
+
+  /* Saisie : reste en colonne PC, mais compactée */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* comme sur PC */
+    gap: 8px;
+  }
+
+  .saisie-vue-row {
+    display: flex;
+    flex-direction: row;   /* PAS en colonne comme mobile */
+    gap: 10px;
+  }
+
+  .saisie-tab {
+    font-size: 0.85rem;
+    padding: 6px 8px;
+  }
+
+  /* Texte général */
+  body {
+    font-size: 14px;
+  }
+}

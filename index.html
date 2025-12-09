@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestion du budget du foyer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-main">
+        <button id="sidebarToggle" class="hamburger-btn" type="button" aria-label="Ouvrir le menu">
+          ☰
+        </button>
+        <div class="header-text">
+  <h1>
+    <span class="app-name" data-i18n="app_title">Gestion du budget du foyer</span>
+    <span id="pageTitle">Accueil</span>
+  </h1>
+  <p data-i18n="header_subtitle">
+    Suivi mensuel & annuel des revenus, dépenses et épargne de votre foyer.
+  </p>
+</div>
+      <div class="header-actions">
+  <button id="readOnlyBtn" class="btn-readonly" type="button">
+    <span data-i18n="btn_readonly_off">Mode lecture : désactivé</span>
+  </button>
+
+  <button id="tutorialBtn" class="btn primary" type="button">
+  <span data-i18n="btn_tutorial">Tutoriel ❓</span>
+</button>
+</div>
+
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2>Menu</h2>
+        <button id="sidebarClose" class="sidebar-close" type="button" aria-label="Fermer le menu">×</button>
+      </div>
+                      <ul class="sidebar-menu">
+        <!-- Menu principal -->
+        <li>
+          <button type="button" id="menuAccueil">
+            <span class="menu-icon">🏠</span>
+            <span data-i18n="menu_home">Accueil</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuSaisie">
+            <span class="menu-icon">✏️</span>
+            <span data-i18n="menu_entry">Saisie</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuAnalyse">
+            <span class="menu-icon">📊</span>
+            <span data-i18n="menu_analysis">Analyse</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuOutils">
+            <span class="menu-icon">🧰</span>
+            <span data-i18n="menu_tools">Outils / Historique</span>
+          </button>
+        </li>
+
+        <li class="sidebar-separator"></li>
+
+        <!-- Actions en bas -->
+        <li>
+          <button type="button" id="menuSauvegarder">
+            <span class="menu-icon">💾</span>
+            <span data-i18n="menu_save">Enregistrer</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuImporterBackup">
+            <span class="menu-icon">📥</span>
+            <span data-i18n="menu_open">Ouvrir</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuExportExcel">
+            <span class="menu-icon">📤</span>
+            <span data-i18n="menu_export_excel">Export Excel</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuImprimer">
+            <span class="menu-icon">🖨️</span>
+            <span data-i18n="menu_print">Imprimer</span>
+          </button>
+        </li>
+
+        <!-- Réglages avec sous-menu -->
+   <li class="sidebar-item has-submenu">
+  <button type="button" id="toggleSettingsSubmenu">
+    <span class="menu-icon">⚙️</span>
+    <span data-i18n="menu_settings">Réglages</span>
+    <span class="settings-arrow">▾</span>
+  </button>
+
+         <ul id="settingsSubmenu" class="sidebar-submenu hidden">
+            <li>
+              <button
+                type="button"
+                id="settingsPinMenuItem"
+                data-target-block="settings-security">
+                🔒 <span data-i18n="menu_pin">Code PIN</span>
+              </button>
+            </li>
+
+            <!-- Apparence & affichage : on renomme juste la langue pour éviter le conflit -->
+            <li>
+              <button
+                class="settings-menu-item settings-menu-toggle"
+                id="settingsAppearanceToggle"
+                type="button">
+                <span data-i18n="menu_appearance">Apparence & affichage</span>
+                <span class="settings-arrow">▾</span>
+              </button>
+
+              <!-- Sous-menu déroulant, caché au départ -->
+              <div id="settingsAppearanceSubmenu" class="settings-submenu hidden">
+                <div class="settings-subsection">
+                  <label for="languageSelectInline" data-i18n="label_language">Langue de l’interface :</label>
+                  <select id="languageSelectInline">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                  </select>
+                </div>
+
+                <div class="settings-subsection">
+                  <label for="themeSelect" data-i18n="label_theme">Thème de l’application :</label>
+                  <select id="themeSelect">
+                    <option value="default" data-i18n="theme_default">Thème par défaut</option>
+                    <option value="light" data-i18n="theme_light">Thème clair (fond blanc)</option>
+                    <option value="dark" data-i18n="theme_dark">Thème sombre (fond foncé)</option>
+                  </select>
+                </div>
+
+                <div class="settings-subsection">
+                  <label for="iconSelect" data-i18n="label_icon">Icône de l’application :</label>
+                  <select id="iconSelect">
+                    <option value="default" data-i18n="icon_default">Icône par défaut</option>
+                    <option value="blue">Icône bleue</option>
+                    <option value="green">Icône verte</option>
+                    <option value="dark">Icône sombre</option>
+                    <option value="minimal">Icône minimaliste</option>
+                  </select>
+                </div>
+              </div>
+            </li>
+
+                        <!-- Données & recalcul : sous-menu comme Apparence -->
+            <li>
+              <button
+                class="settings-menu-item settings-menu-toggle"
+                id="settingsStorageToggle"
+                type="button">
+                <span data-i18n="menu_storage">Données & recalcul</span>
+                <span class="settings-arrow">▾</span>
+              </button>
+
+              <!-- Sous-menu déroulant, caché au départ -->
+              <div id="settingsStorageSubmenu" class="settings-submenu hidden">
+                <!-- Bloc : Recalculer les soldes -->
+                <div class="settings-subsection">
+                  <p class="small-text">
+                    Recalcule tous les soldes (mois, membres, comptes) à partir
+                    des opérations enregistrées.
+                  </p>
+                  <button
+                    type="button"
+                    id="settingsRecalcInlineBtn"
+                    class="btn primary small-btn">
+                    🔄 Recalculer les soldes
+                  </button>
+                </div>
+
+                <!-- Bloc : Paramètres de débit (placeholder pour l’instant) -->
+                <div class="settings-subsection">
+                  <p class="small-text">
+                    Paramètres de débit (débits automatiques, à regrouper ici
+                    avec les données).
+                  </p>
+                  <button
+                    type="button"
+                    id="settingsDebitParamsInlineBtn"
+                    class="btn secondary small-btn">
+                    ⚙️ Paramètres de débit
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <button
+                type="button"
+                id="settingsRemindersMenuItem"
+                data-target-block="settings-reminders">
+                🔔 <span data-i18n="menu_reminders">Rappels</span>
+              </button>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Aide / À propos -->
+        <li>
+          <button type="button" id="menuAide">
+            <span class="menu-icon">❓</span>
+            <span data-i18n="menu_help">Aide / Tutoriel</span>
+          </button>
+        </li>
+
+        <li>
+          <button type="button" id="menuAPropos">
+            <span class="menu-icon">ℹ️</span>
+            <span data-i18n="menu_about">À propos</span>
+          </button>
+        </li>
+      </ul>
+
+    </nav>
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <main class="app-main">
+
+      <!-- 🧊 Tableau de bord – Cartes de synthèse -->
+      <section class="dashboard-header">
+  <!-- Bandeau de contexte : Période / Membre / + Ajouter un membre -->
+  <div class="dashboard-filters">
+  <div class="filter-chip">
+    <span class="filter-icon">📅</span>
+    <div class="filter-field">
+      <span class="filter-label" data-i18n="filter_period_label">Période</span>
+      <input type="month" id="topPeriodPicker" />
+    </div>
+  </div>
+
+  <div class="filter-chip">
+    <span class="filter-icon">👤</span>
+    <div class="filter-field">
+      <span class="filter-label" data-i18n="filter_member_label">Membre</span>
+      <select id="topMemberFilter">
+        <option value="__all__" data-i18n="filter_all_members">Tous les membres</option>
+      </select>
+    </div>
+  </div>
+
+  <button id="topAddMemberBtn" type="button"
+          class="link-button header-add-member"
+          data-i18n="filter_add_member">
+    + Ajouter un membre
+  </button>
+</div>
+
+
+  <!-- KPIs principaux -->
+  <div class="dashboard-kpis">
+    <!-- KPI Dépenses -->
+    <!-- KPI Dépenses -->
+<article class="kpi-card kpi-expense">
+  <div class="kpi-top">
+    <div class="kpi-icon kpi-icon-expense">💳</div>
+    <div class="kpi-header">
+      <p class="kpi-title" data-i18n="kpi_expense_title">Dépenses</p>
+      <p class="kpi-period" id="kpiExpensePeriod" data-i18n="kpi_period_month">Mois</p>
+    </div>
+  </div>
+
+  <p class="kpi-amount" id="kpiMonthExpense">0</p>
+
+  <p class="kpi-subtitle" id="kpiExpenseSubtitle" data-i18n="kpi_expense_subtitle">
+    Dernière dépense : aucune pour l’instant.
+  </p>
+</article>
+
+<!-- KPI Revenus -->
+<article class="kpi-card kpi-income">
+  <div class="kpi-top">
+    <div class="kpi-icon kpi-icon-income">💰</div>
+    <div class="kpi-header">
+      <p class="kpi-title" data-i18n="kpi_income_title">Revenus</p>
+      <p class="kpi-period" id="kpiIncomePeriod" data-i18n="kpi_period_month">Mois</p>
+    </div>
+  </div>
+
+  <p class="kpi-amount" id="kpiMonthIncome">0</p>
+
+  <p class="kpi-subtitle" id="kpiIncomeSubtitle" data-i18n="kpi_income_subtitle">
+    Aucun revenu saisi pour ce mois.
+  </p>
+</article>
+
+<!-- KPI Solde disponible -->
+<article class="kpi-card kpi-balance">
+  <div class="kpi-top">
+    <div class="kpi-icon kpi-icon-balance">📊</div>
+    <div class="kpi-header">
+      <p class="kpi-title" data-i18n="kpi_balance_title">Solde disponible</p>
+      <p class="kpi-period" id="kpiBalancePeriod" data-i18n="kpi_period_month">Mois</p>
+    </div>
+  </div>
+
+  <p class="kpi-amount" id="kpiMonthRemainder">0</p>
+
+  <p class="kpi-subtitle" id="kpiBalanceSubtitle" data-i18n="kpi_balance_subtitle">
+    Solde après dépenses et épargne.
+  </p>
+</article>
+
+<!-- KPI Épargne -->
+<article class="kpi-card kpi-saving">
+  <div class="kpi-top">
+    <div class="kpi-icon kpi-icon-saving">💎</div>
+    <div class="kpi-header">
+      <p class="kpi-title" data-i18n="kpi_saving_title">Épargne du mois</p>
+      <p class="kpi-period" id="kpiSavingPeriod" data-i18n="kpi_period_month">Mois</p>
+    </div>
+  </div>
+
+  <p class="kpi-amount" id="kpiMonthSaving">0</p>
+
+  <p class="kpi-subtitle" id="kpiSavingSubtitle" data-i18n="kpi_saving_subtitle">
+    Objectif d’épargne mensuelle.
+  </p>
+</article>
+
+  </div>
+</section>
+
+
+           <!-- LIGNE 1 : Paramètres / Calculatrice / Membres / Période -->
+
+
+           <!-- LIGNE 1 : Paramètres / Calculatrice / Membres / Période -->
+            <section class="row-grid">
+        <!-- Menu interne Outils / Historique -->
+        <article class="card outils-menu-card" data-block="outils-menu">
+  <div class="card-header">
+    <h2 data-i18n="tools_title">🧰 Outils & historique</h2>
+  </div>
+  <div class="card-body">
+    <div class="outils-subnav">
+      <button
+        type="button"
+        class="outils-tab active"
+        data-outils-target="params"
+        data-i18n="tools_tab_params"
+      >
+        Paramètres & calculatrice
+      </button>
+      <button
+        type="button"
+        class="outils-tab"
+        data-outils-target="history"
+        data-i18n="tools_tab_history"
+      >
+        Historique & suppressions
+      </button>
+      <button
+        type="button"
+        class="outils-tab"
+        data-outils-target="members"
+        data-i18n="tools_tab_members"
+      >
+        Membres du foyer
+      </button>
+    </div>
+    <p class="small-text" data-i18n="tools_help">
+      Choisissez un module d’outils pour le foyer.
+    </p>
+  </div>
+</article>
+
+        <!-- Bloc paramètres de devises -->
+       <article class="card section-collapsible" data-block="devises" data-outils-group="params">
+          <div class="card-header">
+            <h2 data-i18n="currency_settings_title">💱 Paramètres de devises</h2>
+            <div class="card-header-actions"></div>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <label for="baseCurrency" data-i18n="currency_settings_base_label">Devise de base :</label>
+              <select id="baseCurrency">
+                <option value="EUR">EUR - Euro</option>
+                <option value="XAF">XAF - Franc CFA (Afrique centrale)</option>
+                <option value="XOF">XOF - Franc CFA (Afrique de l’Ouest)</option>
+                <option value="USD">USD - Dollar américain</option>
+                <option value="CHF">CHF - Franc suisse</option>
+                <option value="GBP">GBP - Livre sterling</option>
+                <option value="CAD">CAD - Dollar canadien</option>
+                <option value="JPY">JPY - Yen japonais</option>
+                <option value="CNY">CNY - Yuan chinois</option>
+                <option value="NGN">NGN - Naira nigérian</option>
+                <option value="MAD">MAD - Dirham marocain</option>
+                <option value="DZD">DZD - Dinar algérien</option>
+                <option value="TND">TND - Dinar tunisien</option>
+                <option value="AED">AED - Dirham des Émirats arabes unis</option>
+              </select>
+            </div>
+                     <p class="small-text" data-i18n="currency_settings_totals_hint">
+  Les totaux et courbes sont toujours calculés dans la devise de base.
+  Ajustez les taux de change ci-dessous si nécessaire.
+</p>
+
+<button
+  type="button"
+  id="toggleRatesBtn"
+  class="btn primary small-btn"
+  data-i18n="currency_settings_show_rates"
+>
+  Afficher la liste des taux
+</button>
+
+            <div class="rates-table-wrapper">
+              <table class="rates-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="currency_settings_table_currency">Devise</th>
+<th data-i18n="currency_settings_table_rate">
+  Taux (1 unité de cette devise en devise de base)
+</th>
+                </thead>
+                <tbody id="ratesBody"></tbody>
+              </table>
+            </div>
+
+            <p class="small-text rates-help" data-i18n="currency_settings_example">
+  Exemple : si la devise de base est EUR et que 1 XAF = 0,00153&nbsp;€, entrez 0.00153 pour XAF.
+</p>
+          </div>
+        </article>
+
+                <!-- Bloc calculatrice simple -->
+        <article class="card section-collapsible" data-block="simple-calc" data-outils-group="params">
+          <div class="card-header">
+            <h2>🧮 Calculatrice simple</h2>
+            <div class="card-header-actions"></div>
+          </div>
+          <div class="card-body">
+            <p class="small-text">
+              Petite calculatrice intégrée pour faire rapidement des additions,
+              soustractions, multiplications et divisions pendant que vous travaillez
+              sur le budget.
+            </p>
+
+            <div class="form-row">
+              <label for="simpleCalcA">Nombre 1</label>
+              <input type="number" step="0.01" id="simpleCalcA" />
+            </div>
+
+            <div class="form-row">
+              <label for="simpleCalcOperator">Opération</label>
+              <select id="simpleCalcOperator">
+                <option value="+">Addition (+)</option>
+                <option value="-">Soustraction (-)</option>
+                <option value="*">Multiplication (×)</option>
+                <option value="/">Division (÷)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="simpleCalcB">Nombre 2</label>
+              <input type="number" step="0.01" id="simpleCalcB" />
+            </div>
+
+            <div class="form-row">
+              <button type="button" id="simpleCalcComputeBtn" class="btn primary">
+                Calculer
+              </button>
+              <button type="button" id="simpleCalcClearBtn" class="btn secondary">
+                Effacer
+              </button>
+            </div>
+
+            <p class="small-text">
+              Résultat :
+              <strong id="simpleCalcResult">–</strong>
+            </p>
+          </div>
+        </article>
+
+
+        <!-- Bloc membres du foyer -->
+        <article class="card section-collapsible" data-block="periode-membres" data-outils-group="members">
+  <div class="card-header">
+    <h2 data-i18n="members_title_main">👥 Membres du foyer</h2>
+    <div class="card-header-actions"></div>
+  </div>
+  <div class="card-body" id="bloc-periode-membres">
+    <div class="members-block">
+      <h3 data-i18n="members_subtitle">Membres du foyer</h3>
+      <div class="form-row">
+        <label for="memberName" data-i18n="members_name_label">Nom du membre :</label>
+        <input
+          type="text"
+          id="memberName"
+          placeholder="Ex : Fidèle, Delphine..."
+          list="memberNameSuggestions"
+          data-i18n-placeholder="members_name_placeholder"
+        />
+        <datalist id="memberNameSuggestions"></datalist>
+      </div>
+      <button
+        id="addMemberBtn"
+        type="button"
+        class="btn primary"
+        data-i18n="members_add_update_btn"
+      >
+        Ajouter / mettre à jour
+      </button>
+      <ul id="membersList" class="members-list"></ul>
+    </div>
+  </div>
+</article>
+
+        <!-- Bloc période -->
+        <article class="card section-collapsible" data-block="periode">
+          <div class="card-header">
+            <h2>📅 Période de suivi</h2>
+            <div class="card-header-actions"></div>
+          </div>
+          <div class="card-body" id="bloc-periode">
+            <div class="form-row">
+              <label for="periodPicker">Mois de suivi :</label>
+              <input type="month" id="periodPicker" />
+            </div>
+          </div>
+        </article>
+      </section>
+
+
+
+      <!-- LIGNE 2 : Saisie / Vue d'ensemble -->
+      <section class="saisie-vue-row">
+
+        <!-- Bloc saisie -->
+        <article class="card" data-block="saisie">
+          <div class="card-header">
+           <h2 data-i18n="entry_title">✏️ Saisie des opérations</h2>
+            <div class="card-header-actions"></div>
+          </div>
+		  
+		  <!-- Bandeau d'alerte budget (visible seulement si nécessaire) -->
+  <div id="saisieBudgetBanner" class="budget-banner" style="display:none;">
+    <span id="saisieBudgetText"></span>
+  </div>
+  
+          <div class="card-body" id="bloc-saisie">
+            <div class="saisie-group">
+              <h3 data-i18n="entry_income_section">Revenu</h3>
+              <div class="form-grid">
+
+  <div class="form-row">
+    <label data-i18n="entry_member_label">Membre :</label>
+    <select id="incomeMember"></select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_currency_label">Devise :</label>
+    <select id="incomeCurrency">
+      <option value="EUR">EUR</option>
+      <option value="XAF">XAF</option>
+      <option value="USD">USD</option>
+      <option value="CHF">CHF</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_category_label">Catégorie :</label>
+    <select id="incomeCategory">
+  <option value="Salaire"   data-i18n="cat_income_salary">Salaire</option>
+  <option value="Prime"     data-i18n="cat_income_bonus">Prime</option>
+  <option value="Allocation" data-i18n="cat_income_allowance">Allocation</option>
+  <option value="Autre"     data-i18n="cat_income_other">Autre revenu</option>
+</select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_label_label">Libellé :</label>
+   <input
+  type="text"
+  id="incomeLabel"
+  placeholder="Ex : salaire net"
+  data-i18n-placeholder="entry_income_placeholder"
+/>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_amount_label">Montant :</label>
+    <input type="number" id="incomeAmount" step="0.01" />
+  </div>
+
+</div>
+
+
+              <div class="fixed-row">
+  <span class="small-text" data-i18n="entry_fixed_salary_text">
+    Salaire fixe pour ce membre :
+  </span>
+  <button
+    id="toggleFixedSalaryBtn"
+    type="button"
+    class="btn secondary small-btn"
+    data-i18n="entry_fixed_salary_toggle"
+  >
+    Activer
+  </button>
+</div>
+
+<button
+  id="addIncomeBtn"
+  type="button"
+  class="btn primary"
+  data-i18n="entry_add_income_btn"
+>
+  Ajouter le revenu
+</button>
+
+            </div>
+
+            <hr />
+
+            
+            <div class="saisie-group">
+             <h3 data-i18n="entry_expense_section">Dépense / Épargne</h3>
+              <div class="form-grid">
+
+  <div class="form-row">
+    <label data-i18n="entry_member_label">Membre :</label>
+    <select id="opMember"></select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_currency_label">Devise :</label>
+    <select id="opCurrency">
+      <option value="EUR">EUR</option>
+      <option value="XAF">XAF</option>
+      <option value="USD">USD</option>
+      <option value="CHF">CHF</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_type_label">Type :</label>
+    <select id="opType">
+  <option value="expense" data-i18n="entry_type_expense">Dépense</option>
+  <option value="saving" data-i18n="entry_type_saving">Épargne</option>
+</select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_category_label">Catégorie :</label>
+   <select id="opCategory">
+
+  <!-- Vie courante -->
+  <option value="Courses"                   data-i18n="cat_expense_courses">Courses</option>
+  <option value="Hygiène / Cosmétique"      data-i18n="cat_expense_hygiene">Hygiène / Cosmétique</option>
+  <option value="Vêtements / Chaussures"    data-i18n="cat_expense_clothes">Vêtements / Chaussures</option>
+
+  <!-- Logement -->
+  <option value="Loyer"                     data-i18n="cat_expense_rent">Loyer</option>
+  <option value="Crédit immobilier"         data-i18n="cat_expense_mortgage">Crédit immobilier</option>
+  <option value="Charges de copropriété"    data-i18n="cat_expense_hoa">Charges de copropriété</option>
+  <option value="Eau"                       data-i18n="cat_expense_water">Eau</option>
+  <option value="Électricité"               data-i18n="cat_expense_electricity">Électricité</option>
+  <option value="Gaz / Chauffage"           data-i18n="cat_expense_gas">Gaz / Chauffage</option>
+  <option value="Travaux / Entretien maison" data-i18n="cat_expense_home_maintenance">Travaux / Entretien maison</option>
+
+  <!-- Véhicule / Transport -->
+  <option value="Crédit véhicule"           data-i18n="cat_expense_car_loan">Crédit véhicule</option>
+  <option value="Carburant"                 data-i18n="cat_expense_fuel">Carburant</option>
+  <option value="Péages / Parking"          data-i18n="cat_expense_tolls">Péages / Parking</option>
+  <option value="Transport en commun"       data-i18n="cat_expense_public_transport">Transport en commun</option>
+  <option value="Entretien véhicule"        data-i18n="cat_expense_car_maintenance">Entretien véhicule</option>
+
+  <!-- Assurances / Banque / Impôts -->
+  <option value="Assurance habitation"      data-i18n="cat_expense_home_insurance">Assurance habitation</option>
+  <option value="Assurance auto / moto"     data-i18n="cat_expense_car_insurance">Assurance auto / moto</option>
+  <option value="Assurance santé / prévoyance" data-i18n="cat_expense_health_insurance">Assurance santé / prévoyance</option>
+  <option value="Impôts / Taxes"            data-i18n="cat_expense_taxes">Impôts / Taxes</option>
+  <option value="Frais bancaires"           data-i18n="cat_expense_bank_fees">Frais bancaires</option>
+
+  <!-- Communication -->
+  <option value="Téléphone mobile"          data-i18n="cat_expense_mobile">Téléphone mobile</option>
+  <option value="Internet / Box"            data-i18n="cat_expense_internet">Internet / Box</option>
+  <option value="Abonnements (Netflix, etc.)" data-i18n="cat_expense_subscriptions">Abonnements (Netflix, etc.)</option>
+
+  <!-- Famille / Santé / Éducation -->
+  <option value="Santé / Médecin / Pharmacie" data-i18n="cat_expense_health">Santé / Médecin / Pharmacie</option>
+  <option value="Crèche / Garde d’enfants"  data-i18n="cat_expense_daycare">Crèche / Garde d’enfants</option>
+  <option value="Scolarité / Cantine"       data-i18n="cat_expense_school">Scolarité / Cantine</option>
+  <option value="Loisirs enfants"           data-i18n="cat_expense_kids_leisure">Loisirs enfants</option>
+
+  <!-- Loisirs / Social -->
+  <option value="Loisirs / Sorties"         data-i18n="cat_expense_leisure">Loisirs / Sorties</option>
+  <option value="Restaurants / Fast-food"   data-i18n="cat_expense_restaurants">Restaurants / Fast-food</option>
+  <option value="Vacances / Voyages"        data-i18n="cat_expense_holidays">Vacances / Voyages</option>
+  <option value="Cadeaux"                   data-i18n="cat_expense_gifts">Cadeaux</option>
+  <option value="Dons / Aide familiale"     data-i18n="cat_expense_donations">Dons / Aide familiale</option>
+
+  <!-- Épargne / Placements -->
+  <option value="Épargne - Livret A"        data-i18n="cat_expense_saving_livretA">Épargne - Livret A</option>
+  <option value="Épargne - Assurance vie"   data-i18n="cat_expense_saving_life_insurance">Épargne - Assurance vie</option>
+  <option value="Épargne - Autre"           data-i18n="cat_expense_saving_other">Épargne - Autre</option>
+
+  <!-- Autre -->
+  <option value="Autre dépense"             data-i18n="cat_expense_other">Autre dépense</option>
+</select>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_label_label">Libellé :</label>
+<input
+  type="text"
+  id="opLabel"
+  placeholder="Ex : virement Livret A"
+  data-i18n-placeholder="entry_expense_placeholder"
+/>
+  </div>
+
+  <div class="form-row">
+    <label data-i18n="entry_amount_label">Montant :</label>
+    <input type="number" id="opAmount" step="0.01" />
+  </div>
+
+</div>
+
+
+          <div class="fixed-row">
+  <span class="small-text" data-i18n="entry_fixed_expense_text">
+    Dépense fixe pour cette catégorie :
+  </span>
+  <button
+    id="toggleFixedExpenseBtn"
+    type="button"
+    class="btn secondary small-btn"
+    data-i18n="entry_fixed_expense_toggle"
+  >
+    Activer
+  </button>
+</div>
+
+<button
+  id="addOpBtn"
+  type="button"
+  class="btn primary"
+  data-i18n="entry_add_op_btn"
+>
+  Ajouter l’opération
+</button></div>
+
+<p class="small-text" data-i18n="entry_datetime_hint">
+  La date & l’heure de chaque opération sont enregistrées automatiquement pour le mois sélectionné.
+</p>
+          </div>
+        </article>
+
+                <!-- Bloc dernières opérations (page Saisie) -->
+        <article class="card" data-block="recent-saisie">
+          <div class="card-header">
+        <h2 data-i18n="entry_recent_title">📋 Dernières opérations du mois</h2>
+          </div>
+          <div class="card-body">
+         <p class="small-text" data-i18n="entry_recent_subtitle">
+  Affiche les 5 dernières opérations du mois sélectionné.
+</p>
+
+            <!-- Bouton de suppression multiple -->
+            <div class="table-actions">
+              <button
+  id="deleteSelectedRecentBtn"
+  type="button"
+  class="btn secondary small-btn"
+  data-i18n="entry_recent_delete_selected"
+>
+  Supprimer la sélection
+</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>
+                      <input type="checkbox" id="selectAllRecentOps" />
+                    </th>
+                   <th data-i18n="entry_recent_th_date">Date</th>
+                   <th data-i18n="entry_recent_th_member">Membre</th>
+                    <th data-i18n="entry_recent_th_type">Type</th>
+                    <th data-i18n="entry_recent_th_category">Catégorie</th>
+                    <th data-i18n="entry_recent_th_amount">Montant (base)</th>
+                    <th data-i18n="entry_recent_th_actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOpsSaisieBody" data-with-actions="1">
+                  <tr>
+                    <td colspan="7" data-i18n="entry_recent_empty">
+  Aucune opération pour l’instant.
+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Bloc vue d'ensemble -->
+        <article class="card" data-block="vue">
+          <div class="card-header">
+            <h2>📌 Vue d’ensemble du foyer (mois sélectionné)</h2>
+            <div class="card-header-actions">
+              <button id="printSummaryBtn" type="button" class="btn secondary small-btn">Imprimer</button>
+            </div>
+          </div>
+          <div class="card-body" id="bloc-vue">
+            <div class="form-row">
+              <label for="summaryMemberFilter">Afficher pour :</label>
+              <select id="summaryMemberFilter">
+                <option value="__all__">Tous les membres</option>
+              </select>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-main">
+                <div class="summary-row">
+                  <span>Revenu du mois :</span>
+                  <strong id="monthIncome">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Dépenses du mois :</span>
+                  <strong id="monthExpense">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Épargne du mois :</span>
+                  <strong id="monthSaving">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Reste après dépenses :</span>
+                  <strong id="monthRemainder">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Solde après épargne :</span>
+                  <strong id="monthAfterSaving">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Cumul d’épargne cette année :</span>
+                  <strong id="yearSavingCum">0</strong>
+                </div>
+              </div>
+
+              <div class="summary-ratios">
+                <h3>Ratios du mois</h3>
+                <ul>
+                  <li>Dépenses / Revenu : <span id="ratioExpInc">–</span></li>
+                  <li>Épargne / Revenu : <span id="ratioSavInc">–</span></li>
+                  <li>Épargne / Dépenses : <span id="ratioSavExp">–</span></li>
+                  <li>Reste / Revenu : <span id="ratioRemInc">–</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="summary-analysis">
+  <h3 data-i18n="home_monthly_analysis_title">Analyse du mois</h3>
+  <p id="summaryAdvice" class="small-text">
+    L’analyse du mois apparaîtra ici après vos premières saisies.
+  </p>
+</div>
+
+            <section class="recent-ops">
+              <h3>Dernières opérations (mois sélectionné)</h3>
+              <div class="table-wrapper">
+                <table class="data-table">
+                                    <thead>
+                    <tr>
+                      <th></th>
+                      <th>Date</th>
+                      <th>Membre</th>
+                      <th>Type</th>
+                      <th>Catégorie</th>
+                      <th>Montant (base)</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="recentOpsBody" data-with-actions="1">
+                    <tr>
+                      <td colspan="7" class="empty-row">Aucune opération pour l’instant.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+                        <div class="summary-extra">
+              <p>Membre le plus dépensier du mois : <strong id="topSpender">–</strong></p>
+            </div>
+          </div>
+        </article>
+      </section><!-- fin rangée saisie + vue -->
+
+      <!-- LIGNE 3 : Historique / Journal -->
+      <section class="row-grid row-history-tools">
+        <!-- Historique détaillé -->
+       <article class="card section-collapsible" data-block="historique" data-outils-group="history">
+          <div class="card-header">
+            <h2 data-i18n="history_header_title">📒 Historique détaillé</h2>
+                        <div class="card-header-actions">
+              <button
+                id="exportHistoryMonthBtn"
+                type="button"
+                class="btn secondary small-btn"
+                data-i18n="history_export_month_btn"
+              >
+              Export mois (CSV)
+              </button>
+              <button
+                id="exportHistoryYearBtn"
+                type="button"
+                class="btn secondary small-btn"
+                data-i18n="history_export_year_btn"
+              >
+               Export année (CSV)
+              </button>
+              <button
+                id="printHistoryBtn"
+                type="button"
+                class="btn secondary small-btn"
+                data-i18n="history_print_btn"
+              >
+              Imprimer
+              </button>
+              <button
+                id="deleteSelectedHistoryBtn"
+                type="button"
+                class="btn secondary small-btn"
+                data-i18n="history_select_button"
+              >
+                Sélection
+              </button>
+            </div>
+
+          </div>
+          <div class="card-body" id="bloc-historique">
+            <div class="filters-row">
+              <div class="form-row">
+                <label for="historyMemberFilter">Membre :</label>
+                <select id="historyMemberFilter">
+                  <option value="__all__">Tous</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="historyCategoryFilter">Type :</label>
+                <select id="historyCategoryFilter">
+                  <option value="__all__">Tous</option>
+                  <option value="Revenu">Revenu</option>
+                  <option value="Dépense">Dépense</option>
+                  <option value="Épargne">Épargne</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="historyDateFilter">Mois :</label>
+                <input type="month" id="historyDateFilter" />
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                                <thead>
+                  <tr>
+                    <th>
+                      <input type="checkbox" id="selectAllHistory" />
+                    </th>
+                   <th data-i18n="history_th_date">Date &amp; heure</th>
+                    <th data-i18n="history_th_member">Membre</th>
+                    <th data-i18n="history_th_type">Type</th>
+                    <th data-i18n="history_th_category">Catégorie</th>
+                    <th data-i18n="history_th_label">Libellé</th>
+                    <th data-i18n="history_th_amount">Montant (base)</th>
+                    <th data-i18n="history_th_actions">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="historyBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Journal des suppressions -->
+       <article class="card section-collapsible" data-block="journal" data-outils-group="history">
+            <div class="card-header">
+    <h2 data-i18n="journal_header_title">🗂️ Journal des suppressions</h2>
+    <div class="card-header-actions">
+      <!-- Bouton de sélection multiple, aligné à droite comme l'historique -->
+     <button
+                id="restoreSelectedJournalBtn"
+                type="button"
+                class="btn secondary small-btn"
+                data-i18n="journal_select_button"
+        Sélection
+      </button>
+    </div>
+  </div>
+
+          <div class="card-body" id="bloc-journal">
+            <div class="filters-row">
+              <div class="form-row">
+               <label for="journalMemberFilter" data-i18n="journal_member_label">Membre :</label>
+                <select id="journalMemberFilter">
+                  <option value="__all__" data-i18n="history_filter_all_members">Tous</option>
+                </select>
+              </div>
+              <div class="form-row">
+               <label for="journalCategoryFilter" data-i18n="journal_category_label">Type :</label>
+                <select id="journalCategoryFilter">
+                  <option value="__all__">Tous</option>
+                  <option value="Revenu">Revenu</option>
+                  <option value="Dépense">Dépense</option>
+                  <option value="Épargne">Épargne</option>
+                </select>
+              </div>
+              <div class="form-row">
+               <label for="journalDateFilter" data-i18n="journal_month_label">Mois :</label>
+                <input type="month" id="journalDateFilter" />
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                                <thead>
+                  <tr>
+                    <th>
+                      <input type="checkbox" id="selectAllJournal" />
+                    </th>
+                    <th data-i18n="journal_th_deleted_at">Supprimé le</th>
+                    <th data-i18n="journal_th_member">Membre</th>
+                    <th data-i18n="journal_th_type">Type</th>
+                    <th data-i18n="journal_th_category">Catégorie</th>
+                    <th data-i18n="journal_th_label">Libellé</th>
+                    <th data-i18n="journal_th_amount">Montant (base)</th>
+                    <th data-i18n="journal_th_actions">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="journalBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
+
+              <!-- LIGNE 4 : Courbes -->
+
+    <!-- Ligne 1 : Courbe annuelle + Analyse du mois -->
+    <section class="row-grid row-charts">
+      <!-- Courbes annuelles & cumul -->
+      <article class="card section-collapsible" data-block="courbe-annee">
+  <div class="card-header">
+    <h2 data-i18n="home_yearly_title">📉 Courbes annuelles & cumul</h2>
+    <div class="card-header-actions">
+      <button id="printChartsBtn" type="button"
+              class="btn secondary small-btn"
+              data-i18n="menu_print">
+        Imprimer
+      </button>
+    </div>
+  </div>
+  <div class="card-body" id="bloc-courbe-annee">
+    <div class="form-row">
+      <label for="yearSummaryMemberFilter"
+             data-i18n="home_yearly_filter_label">Afficher pour :</label>
+      <select id="yearSummaryMemberFilter">
+        <option value="__all__"
+                data-i18n="home_yearly_filter_all">Tous les membres</option>
+      </select>
+    </div>
+
+          <canvas id="yearChartCanvas" height="180"></canvas>
+
+<h3 data-i18n="analysis_year_cumul_title">
+  Cumul annuel (année du mois sélectionné)
+</h3>
+<div class="table-wrapper">
+            <table class="data-table">
+              <!-- ... ton tableau existant, inchangé ... -->
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Carte à droite : Analyse du mois -->
+      <article class="card home-analysis-card" data-block="home-analyse">
+        <div class="card-header">
+        <h2 data-i18n="home_monthly_analysis_title">📌 Analyse du mois</h2>
+        </div>
+        <div class="card-body">
+          <p id="summaryAdviceHome" class="small-text">
+            L’analyse du mois apparaîtra ici après vos premières saisies.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Ligne 2 : Courbe du mois + Ratios annuels -->
+    <section class="row-grid row-charts">
+	
+      <!-- Courbe du mois -->
+<article class="card section-collapsible" data-block="courbe-mois">
+  <div class="card-header">
+    <h2 data-i18n="analysis_month_chart_title">📊 Graphique du mois</h2>
+    <div class="card-header-actions"></div>
+  </div>
+  <div class="card-body" id="bloc-courbe-mois">
+    <div class="form-row">
+      <label for="chartMemberFilter" data-i18n="analysis_show_for_label">Afficher pour :</label>
+      <select id="chartMemberFilter">
+        <option value="__all__" data-i18n="filter_all_members">Tous les membres</option>
+      </select>
+    </div>
+
+    <div class="legend">
+      <span class="dot income"></span>
+      <span data-i18n="analysis_legend_income">Revenu</span>
+
+      <span class="dot expense"></span>
+      <span data-i18n="analysis_legend_expense">Dépenses</span>
+
+      <span class="dot saving"></span>
+      <span data-i18n="analysis_legend_saving">Épargne</span>
+
+      <span class="dot remainder"></span>
+      <span data-i18n="analysis_legend_remainder">Reste</span>
+    </div>
+
+    <canvas id="monthChartCanvas" height="180"></canvas>
+  </div>
+</article>
+
+
+      <!-- Nouvelle carte : Ratios annuels -->
+      <article class="card" data-block="year-ratios">
+  <div class="card-header">
+    <h2 data-i18n="analysis_year_ratios_card_title">📊 Ratios annuels</h2>
+  </div>
+        <div class="card-body">
+    <h3 data-i18n="analysis_year_ratios_title">Ratios annuels</h3>
+    <ul class="year-ratios">
+      <li>
+        <span data-i18n="analysis_ratio_exp_inc">Dépenses / Revenu :</span>
+        <span id="yearRatioExpInc">–</span>
+      </li>
+      <li>
+        <span data-i18n="analysis_ratio_sav_inc">Épargne / Revenu :</span>
+        <span id="yearRatioSavInc">–</span>
+      </li>
+      <li>
+        <span data-i18n="analysis_ratio_sav_exp">Épargne / Dépenses :</span>
+        <span id="yearRatioSavExp">–</span>
+      </li>
+      <li>
+        <span data-i18n="analysis_ratio_rem_inc">Reste / Revenu :</span>
+        <span id="yearRatioRemInc">–</span>
+      </li>
+    </ul>
+
+          <div class="summary-analysis">
+      <h3 data-i18n="analysis_year_analysis_title">Analyse annuelle</h3>
+      <p id="yearAdvice"
+         class="small-text"
+         data-i18n="analysis_year_no_data">
+        L’analyse annuelle apparaîtra ici après vos premières saisies sur plusieurs mois.
+      </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+            <!-- 🛠️ Page Réglages -->
+
+      <!-- MENU PRINCIPAL DES RÉGLAGES (liste comme sur ta capture) -->
+      <section class="row-grid row-settings">
+        <article class="card" data-block="settings-main">
+          <div class="card-header">
+            <h2>Réglages</h2>
+          </div>
+          <div class="card-body">
+            <div class="settings-list">
+
+              <button class="settings-item" data-settings-target="reglages_pin">
+                <span class="settings-icon">🔒</span>
+                <span class="settings-label">Code PIN</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+              <button class="settings-item" data-settings-target="reglages_perso">
+                <span class="settings-icon">👤</span>
+                <span class="settings-label">Personnalisation</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+              <button class="settings-item" data-settings-target="reglages_apparence">
+                <span class="settings-icon">🎨</span>
+                <span class="settings-label">Apparence</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+              <button class="settings-item" data-settings-target="reglages_avancee">
+                <span class="settings-icon">⚙️</span>
+                <span class="settings-label">Personnalisation avancée</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+              <button class="settings-item" data-settings-target="reglages_stockage">
+                <span class="settings-icon">💾</span>
+                <span class="settings-label">Données et stockage</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+              <button class="settings-item" data-settings-target="reglages_supplement">
+                <span class="settings-icon">🧩</span>
+                <span class="settings-label">Supplément</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+              <button class="settings-item" data-settings-target="reglages_restaurer">
+                <span class="settings-icon">🛒</span>
+                <span class="settings-label">Restaurer les achats</span>
+                <span class="settings-chevron">›</span>
+              </button>
+
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Les cartes détaillées de réglages que tu as déjà -->
+      <section class="row-grid row-settings">
+
+              <!-- 🔐 Sécurité & code PIN -->
+        <article class="card" data-block="settings-security">
+          <div class="card-header">
+            <h2>🔐 Sécurité & code PIN</h2>
+          </div>
+          <div class="card-body">
+            <p class="small-text">
+              Vous pouvez protéger l’accès à l’application avec un code PIN à 4 chiffres.
+            </p>
+            <div class="form-row">
+              <label for="pinCodeInput">Code PIN (4 chiffres) :</label>
+              <input type="password" id="pinCodeInput" maxlength="4" inputmode="numeric" />
+            </div>
+            <div class="form-row">
+              <button type="button" id="savePinBtn" class="btn primary">Enregistrer le code PIN</button>
+              <button type="button" id="clearPinBtn" class="btn secondary">Supprimer le code PIN</button>
+            </div>
+            <p id="pinStatusText" class="small-text muted">
+              Aucun code PIN n’est défini pour le moment.
+            </p>
+          </div>
+        </article>
+
+        <!-- 🎨 Apparence : langue, thème, icône, arrondi -->
+<article class="card" data-block="settings-appearance">
+  <div class="card-header">
+    <h2 data-i18n="settings_appearance_title">🎨 Apparence & affichage</h2>
+  </div>
+
+  <div class="card-body">
+
+    <!-- LANGUE -->
+    <div class="form-row">
+      <label for="languageSelect" data-i18n="label_language">Langue de l’interface :</label>
+      <select id="languageSelect">
+        <!-- Tu peux en ajouter d’autres si tu veux -->
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+        <option value="sv">Svenska</option>
+        <option value="no">Norsk</option>
+        <option value="da">Dansk</option>
+        <option value="fi">Suomi</option>
+        <option value="pl">Polski</option>
+        <option value="cs">Čeština</option>
+        <option value="sk">Slovenčina</option>
+        <option value="hu">Magyar</option>
+        <option value="ro">Română</option>
+        <option value="bg">Български</option>
+        <option value="el">Ελληνικά</option>
+        <option value="tr">Türkçe</option>
+        <option value="ru">Русский</option>
+        <option value="uk">Українська</option>
+        <option value="ar">العربية</option>
+        <option value="he">עברית</option>
+        <option value="hi">हिन्दी</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </div>
+
+    <!-- THÈME -->
+    <div class="form-row">
+      <label for="themeSelect" data-i18n="label_theme">Thème de l’application :</label>
+      <select id="themeSelect">
+        <!-- ⚠️ "default" = ton thème actuel, on ne le touche pas -->
+        <option value="default" data-i18n="theme_default">Thème par défaut</option>
+        <option value="light" data-i18n="theme_light">Thème clair (fond blanc)</option>
+        <option value="dark" data-i18n="theme_dark">Thème sombre (fond gris foncé)</option>
+      </select>
+    </div>
+
+    <!-- ICÔNE D’APPLICATION -->
+    <div class="form-row">
+      <label for="iconSelect" data-i18n="label_icon">Icône de l’application :</label>
+      <select id="iconSelect">
+        <option value="default" data-i18n="icon_default">Icône par défaut</option>
+        <option value="blue">Icône graphique bleue</option>
+        <option value="green">Icône graphique verte</option>
+        <option value="dark">Icône fond sombre</option>
+        <option value="minimal">Icône minimaliste blanche</option>
+      </select>
+    </div>
+
+    <!-- TON FIELDSET EXISTANT : arrondi des montants -->
+    <fieldset class="settings-fieldset">
+      <legend>Affichage des montants</legend>
+      <label class="radio-inline">
+        <input type="radio" name="roundingMode" value="detailed" checked />
+        Montants détaillés (avec centimes)
+      </label>
+      <label class="radio-inline">
+        <input type="radio" name="roundingMode" value="rounded" />
+        Montants arrondis (sans centimes)
+      </label>
+    </fieldset>
+  </div>
+</article>
+
+        <!-- 📦 Données & recalcul -->
+        <article class="card" data-block="settings-storage">
+          <div class="card-header">
+            <h2>📦 Données & recalcul</h2>
+          </div>
+          <div class="card-body">
+            <p class="small-text">
+              Toutes vos données sont stockées uniquement dans ce navigateur (localStorage).
+            </p>
+            <button type="button" id="recalcTotalsBtn" class="btn primary">
+              Recalculer tous les soldes
+            </button>
+            <p class="small-text muted" id="recalcStatusText">
+              Utilisez ce bouton si un montant semble incorrect : les totaux seront recalculés à partir de toutes les opérations.
+            </p>
+          </div>
+        </article>
+
+        <!-- ⏰ Rappels -->
+        <article class="card" data-block="settings-reminders">
+          <div class="card-header">
+            <h2>⏰ Rappels</h2>
+          </div>
+          <div class="card-body">
+            <p class="small-text">
+              Enregistrez des rappels (factures, prélèvements, échéances). Ils restent mémorisés dans l’application.
+            </p>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="reminderDate">Date du rappel :</label>
+                <input type="date" id="reminderDate" />
+              </div>
+              <div class="form-row">
+                <label for="reminderLabel">Libellé :</label>
+                <input type="text" id="reminderLabel" placeholder="Ex : Loyer, assurance auto…" />
+              </div>
+            </div>
+            <button type="button" id="addReminderBtn" class="btn primary">Ajouter le rappel</button>
+
+            <div class="table-wrapper" style="margin-top:10px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Libellé</th>
+                  </tr>
+                </thead>
+                <tbody id="remindersBody">
+                  <!-- Rappels affichés ici -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+
+
+            <!-- Ligne outils rapides de l'accueil : Calculatrice + Historique -->
+      <section class="row-grid home-tools-row">
+        <!-- Carte : Calculatrice -->
+        <article class="card home-tool-card">
+          <div class="home-tool-main">
+            <div class="home-tool-label">
+              <span class="home-tool-icon">🧮</span>
+              <span class="home-tool-title"
+      data-i18n="home_conv_title">Calculatrice de conversion</span>
+
+<p class="home-tool-text small-text"
+   data-i18n="home_conv_text">
+  Convertissez rapidement vos montants entre vos principales devises.
+</p>
+
+<button type="button" class="btn primary" id="homeOpenConversion"
+        data-i18n="home_conv_btn">
+  Ouvrir la calculatrice
+</button>
+        </article>
+
+
+        <!-- Carte : Historique -->
+        <article class="card home-tool-card">
+          <div class="home-tool-main">
+            <div class="home-tool-label">
+              <span class="home-tool-icon">📒</span>
+              <span class="home-tool-title"
+      data-i18n="home_history_title">Historique des saisies</span>
+
+<p class="home-tool-text small-text"
+   data-i18n="home_history_text">
+  Accédez à la liste complète des opérations saisies pour le foyer.
+</p>
+
+<button type="button" class="btn primary" id="homeOpenHistory"
+        data-i18n="home_history_btn">
+  Voir l'historique
+</button>
+        </article>
+      </section>
+
+    </main>
+	
+       <footer class="app-footer">
+  <p data-i18n="footer_local_storage">
+    Données stockées localement dans votre navigateur – aucune information n’est envoyée en ligne.
+  </p>
+</footer>
+  </div>
+
+  <script src="main.js"></script>
+
+<!-- Fenêtre modale : ajout rapide d'un membre -->
+<div id="memberModal" class="member-modal">
+  <div class="member-modal-backdrop"></div>
+
+  <div class="member-modal-dialog">
+    <h2>Ajouter un nouveau membre</h2>
+
+    <div class="form-row modal-form-row">
+      <label for="memberModalName">Nom du membre</label>
+<input
+  type="text"
+  id="memberModalName"
+  placeholder="Ex : Fidèle, Delphine…"
+  list="memberNameSuggestions"
+/>
+    </div>
+
+    <div class="member-modal-actions">
+      <button id="memberModalCancel" class="btn secondary">Annuler</button>
+      <button id="memberModalSave"   class="btn primary">Enregistrer le membre</button>
+      <button id="memberModalClose"  class="btn secondary">Quitter</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Overlay tutoriel interactif -->
+  <div id="tourOverlay" class="tour-overlay hidden">
+    <div class="tour-backdrop"></div>
+    <div class="tour-tooltip">
+      <div class="tour-step-indicator"></div>
+      <div class="tour-text" id="tourText"></div>
+      <div class="tour-buttons">
+        <button type="button" class="btn secondary" id="tourSkipBtn">Passer</button>
+        <button type="button" class="btn secondary" id="tourPrevBtn">Précédent</button>
+        <button type="button" class="btn primary" id="tourNextBtn">Suivant</button>
+      </div>
+    </div>
+  </div>
+<input type="file" id="backupFileInput" accept=".json,application/json" style="display:none" />
+  <!-- ✅ MENU CONTEXTUEL RÉGLAGES -->
+  <div id="settingsMenu" class="settings-menu hidden">
+    <div class="settings-menu-panel">
+      <header class="settings-menu-header">
+        <h2>Réglages</h2>
+        <button type="button" id="settingsMenuClose" class="settings-menu-close">×</button>
+      </header>
+
+      <div class="settings-menu-list">
+        <button class="settings-menu-item" data-target-block="settings-security">
+          <span class="settings-menu-icon">🔒</span>
+          <span class="settings-menu-label">Code PIN</span>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
+        <button class="settings-menu-item" data-target-block="settings-appearance">
+          <span class="settings-menu-icon">🎨</span>
+          <span class="settings-menu-label">Apparence & affichage</span>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
+        <button class="settings-menu-item" data-target-block="settings-storage">
+          <span class="settings-menu-icon">🧮</span>
+          <span class="settings-menu-label">Données & recalcul</span>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+
+        <button class="settings-menu-item" data-target-block="settings-reminders">
+          <span class="settings-menu-icon">🔔</span>
+          <span class="settings-menu-label">Rappels</span>
+          <span class="settings-menu-chevron">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ FENÊTRE DÉTAIL D'UN RÉGLAGE -->
+  <div id="settingsDetailOverlay" class="settings-detail-overlay hidden">
+    <div class="settings-detail-panel">
+      <header class="settings-detail-header">
+        <h2 id="settingsDetailTitle">Réglage</h2>
+        <button type="button" id="settingsDetailClose" class="settings-menu-close">×</button>
+      </header>
+      <div id="settingsDetailContainer" class="settings-detail-body">
+        <!-- Le bloc Code PIN / Apparence / etc. sera déplacé ici en JS -->
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none" />
+  
+  <!-- ========== POPUP : CONFIGURATION DU PIN ========== -->
+<div id="pinSetupModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Code PIN de l’application</h2>
+    <p id="pinSetupStatus" class="small-text">
+      Aucun code PIN n’est encore défini.
+    </p>
+
+    <div class="form-row">
+      <label>Nouveau PIN (4 chiffres) :</label>
+      <input type="password" id="pinSetup1" maxlength="4" inputmode="numeric" />
+    </div>
+
+    <div class="form-row">
+      <label>Confirmer le PIN :</label>
+      <input type="password" id="pinSetup2" maxlength="4" inputmode="numeric" />
+    </div>
+
+    <div class="form-row">
+      <label>Code de récupération :</label>
+      <input type="text" id="pinRecoverySetup" placeholder="Mot ou phrase à retenir" />
+      <p class="small-text">
+        Ce code sert uniquement si vous oubliez votre PIN. Notez-le dans un endroit sûr.
+      </p>
+    </div>
+
+    <div class="modal-actions">
+      <button id="pinRemoveBtn" class="btn secondary" style="display:none;">
+        Désactiver le PIN
+      </button>
+      <span style="flex:1;"></span>
+      <button id="pinSetupCancelBtn" class="btn secondary">Annuler</button>
+      <button id="pinSetupSaveBtn" class="btn primary">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== POPUP : ÉCRAN DE VERROUILLAGE AU DÉMARRAGE ========== -->
+<div id="pinLockModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Déverrouiller l’application</h2>
+    <p class="small-text">Entrez votre code PIN à 4 chiffres.</p>
+
+    <div class="form-row">
+      <label>Code PIN :</label>
+      <input type="password" id="pinLockInput" maxlength="4" inputmode="numeric" />
+    </div>
+
+    <p id="pinLockError" class="small-text" style="color:#b91c1c; display:none;">
+      Code PIN incorrect.
+    </p>
+
+    <div class="modal-actions">
+      <button id="pinLockForgotBtn" class="btn secondary">Code oublié</button>
+      <button id="pinLockConfirmBtn" class="btn primary">Déverrouiller</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== POPUP : RÉCUPÉRATION DU PIN ========== -->
+<div id="pinRecoveryModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Récupération du code PIN</h2>
+    <p class="small-text">
+      Entrez votre code de récupération pour pouvoir définir un nouveau PIN.
+    </p>
+
+    <div class="form-row">
+      <label>Code de récupération :</label>
+      <input type="text" id="pinRecoveryInput" />
+    </div>
+
+    <p id="pinRecoveryError" class="small-text" style="color:#b91c1c; display:none;">
+      Code de récupération incorrect.
+    </p>
+
+    <div class="modal-actions">
+      <button id="pinRecoveryCancelBtn" class="btn secondary">Annuler</button>
+      <button id="pinRecoveryValidateBtn" class="btn primary">Continuer</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+
+
